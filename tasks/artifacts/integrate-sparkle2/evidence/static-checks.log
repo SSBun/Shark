@@ -1,0 +1,9 @@
+$ tsc --noEmit --strict --module esnext --moduleResolution bundler --target es2022 --esModuleInterop --skipLibCheck scripts/build-tool.ts scripts/sparkle-appcast.ts
+exit=0
+$ plutil -lint Shark/Info.plist Shark.xcodeproj/project.pbxproj
+Shark/Info.plist: OK
+Shark.xcodeproj/project.pbxproj: OK
+$ xmllint --noout docs/appcast.xml
+exit=0
+$ git diff --check
+exit=0

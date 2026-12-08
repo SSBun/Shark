@@ -1,0 +1,709 @@
+Command line invocation:
+    /Applications/Xcode-26.2.0.app/Contents/Developer/usr/bin/xcodebuild -project Shark.xcodeproj -scheme Shark -configuration Debug -derivedDataPath build -destination platform=macOS CODE_SIGN_IDENTITY= CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO build
+
+Build settings from command line:
+    CODE_SIGN_IDENTITY = 
+    CODE_SIGNING_ALLOWED = NO
+    CODE_SIGNING_REQUIRED = NO
+
+Resolve Package Graph
+
+Fetching from https://github.com/sparkle-project/Sparkle (cached)
+
+Creating working copy of package ‘Sparkle’
+
+Checking out 2.10.1 of package ‘Sparkle’
+
+
+Resolved source packages:
+  Sparkle: https://github.com/sparkle-project/Sparkle @ 2.10.1
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:macOS, arch:arm64, id:00008132-0016511C0CD9801C, name:My Mac }
+{ platform:macOS, arch:x86_64, id:00008132-0016511C0CD9801C, name:My Mac }
+note: Using codesigning identity override: 
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (2 targets)
+    Target 'Shark' in project 'Shark'
+        ➜ Explicit dependency on target 'Sparkle' in project 'Sparkle'
+    Target 'Sparkle' in project 'Sparkle' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode-26.2.0.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 2492ef6ba2be928be70266b68b891567
+Build description path: /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/XCBuildData/2492ef6ba2be928be70266b68b891567.xcbuilddata
+ClangStatCache /Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk /Users/caishilin/Desktop/personal/Shark/build/SDKStatCaches.noindex/macosx26.2-25C57-8e261bc56bcf93cdf4ad792911627a89.sdkstatcache
+    cd /Users/caishilin/Desktop/personal/Shark/Shark.xcodeproj
+    /Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -o /Users/caishilin/Desktop/personal/Shark/build/SDKStatCaches.noindex/macosx26.2-25C57-8e261bc56bcf93cdf4ad792911627a89.sdkstatcache
+
+CreateBuildDirectory /Users/caishilin/Desktop/personal/Shark/build/Build/Products
+    cd /Users/caishilin/Desktop/personal/Shark/Shark.xcodeproj
+    builtin-create-build-directory /Users/caishilin/Desktop/personal/Shark/build/Build/Products
+
+CreateBuildDirectory /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex
+    cd /Users/caishilin/Desktop/personal/Shark/Shark.xcodeproj
+    builtin-create-build-directory /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex
+
+CreateBuildDirectory /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /Users/caishilin/Desktop/personal/Shark/Shark.xcodeproj
+    builtin-create-build-directory /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug
+    cd /Users/caishilin/Desktop/personal/Shark/Shark.xcodeproj
+    builtin-create-build-directory /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug
+
+CreateBuildDirectory /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /Users/caishilin/Desktop/personal/Shark/Shark.xcodeproj
+    builtin-create-build-directory /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug
+    cd /Users/caishilin/Desktop/personal/Shark/Shark.xcodeproj
+    builtin-create-build-directory /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug
+
+WriteAuxiliaryFile /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark-9504c7abf328d987e5f5d8602cc0fffa-VFS/all-product-headers.yaml
+    cd /Users/caishilin/Desktop/personal/Shark/Shark.xcodeproj
+    write-file /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark-9504c7abf328d987e5f5d8602cc0fffa-VFS/all-product-headers.yaml
+
+CreateBuildDirectory /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/PackageFrameworks
+    cd /Users/caishilin/Desktop/personal/Shark/Shark.xcodeproj
+    builtin-create-build-directory /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/PackageFrameworks
+
+ProcessXCFramework /Users/caishilin/Desktop/personal/Shark/build/SourcePackages/artifacts/sparkle/Sparkle/Sparkle.xcframework /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/Sparkle.framework macos
+    cd /Users/caishilin/Desktop/personal/Shark/Shark.xcodeproj
+    builtin-process-xcframework --xcframework /Users/caishilin/Desktop/personal/Shark/build/SourcePackages/artifacts/sparkle/Sparkle/Sparkle.xcframework --platform macos --target-path /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug
+
+WriteAuxiliaryFile /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/SharkSpace-all-target-headers.hmap (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    write-file /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/SharkSpace-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/SharkSpace-own-target-headers.hmap (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    write-file /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/SharkSpace-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/SharkSpace-project-headers.hmap (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    write-file /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/SharkSpace-project-headers.hmap
+
+WriteAuxiliaryFile /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/SharkSpace-all-non-framework-target-headers.hmap (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    write-file /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/SharkSpace-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/SharkSpace-generated-files.hmap (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    write-file /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/SharkSpace-generated-files.hmap
+
+WriteAuxiliaryFile /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/SharkSpace.DependencyMetadataFileList (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    write-file /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/SharkSpace.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/SharkSpace.hmap (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    write-file /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/SharkSpace.hmap
+
+WriteAuxiliaryFile /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/SharkSpace.DependencyStaticMetadataFileList (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    write-file /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/SharkSpace.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/SharkSpace-DebugDylibPath-normal-arm64.txt (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    write-file /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/SharkSpace-DebugDylibPath-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/SharkSpace-DebugDylibInstallName-normal-arm64.txt (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    write-file /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/SharkSpace-DebugDylibInstallName-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/Shark-OutputFileMap.json (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    write-file /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/Shark-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/SharkSpace.SwiftConstValuesFileList (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    write-file /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/SharkSpace.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/SharkSpace.LinkFileList (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    write-file /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/SharkSpace.LinkFileList
+
+WriteAuxiliaryFile /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/SharkSpace.SwiftFileList (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    write-file /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/SharkSpace.SwiftFileList
+
+WriteAuxiliaryFile /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/Shark_const_extract_protocols.json (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    write-file /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/Shark_const_extract_protocols.json
+
+MkDir /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.app/Contents/Resources (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    /bin/mkdir -p /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.app/Contents/Resources
+
+MkDir /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.app/Contents/MacOS (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    /bin/mkdir -p /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.app/Contents/MacOS
+
+MkDir /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.app/Contents/Frameworks (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    /bin/mkdir -p /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.app/Contents/Frameworks
+
+MkDir /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.app/Contents (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    /bin/mkdir -p /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.app/Contents
+
+MkDir /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.app (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    /bin/mkdir -p /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.app
+
+ValidateDevelopmentAssets /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    builtin-validate-development-assets --validate YES_ERROR /Users/caishilin/Desktop/personal/Shark/Shark/Preview\ Content
+
+Ld /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.app/Contents/MacOS/__preview.dylib normal (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    /Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos15.2 -dynamiclib -isysroot /Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -O0 -L/Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug -F/Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug -install_name @rpath/SharkSpace.debug.dylib -rdynamic -Xlinker -no_deduplicate -Xlinker -dependency_info -Xlinker /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/SharkSpace_dependency_info.dat -o /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.app/Contents/MacOS/__preview.dylib
+
+MkDir /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/assetcatalog_output/unthinned (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    /bin/mkdir -p /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/assetcatalog_output/unthinned
+
+MkDir /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/assetcatalog_output/thinned (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    /bin/mkdir -p /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/assetcatalog_output/thinned
+
+GenerateAssetSymbols /Users/caishilin/Desktop/personal/Shark/Shark/Preview\ Content/Preview\ Assets.xcassets /Users/caishilin/Desktop/personal/Shark/Shark/Assets.xcassets (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    /Applications/Xcode-26.2.0.app/Contents/Developer/usr/bin/actool /Users/caishilin/Desktop/personal/Shark/Shark/Preview\ Content/Preview\ Assets.xcassets /Users/caishilin/Desktop/personal/Shark/Shark/Assets.xcassets --compile /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.app/Contents/Resources --output-format human-readable-text --notices --warnings --export-dependency-info /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/assetcatalog_dependencies --output-partial-info-plist /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/assetcatalog_generated_info.plist --app-icon AppIcon --accent-color AccentColor --enable-on-demand-resources NO --development-region en --target-device mac --minimum-deployment-target 15.2 --platform macosx --bundle-identifier com.csl.cool.Shark --generate-swift-asset-symbols /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+Copy /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.app/Contents/Frameworks/Sparkle.framework /Users/caishilin/Desktop/personal/Shark/build/SourcePackages/artifacts/sparkle/Sparkle/Sparkle.xcframework/macos-arm64_x86_64/Sparkle.framework (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks -remove-static-executable /Users/caishilin/Desktop/personal/Shark/build/SourcePackages/artifacts/sparkle/Sparkle/Sparkle.xcframework/macos-arm64_x86_64/Sparkle.framework /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.app/Contents/Frameworks
+
+CompileAssetCatalogVariant thinned /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.app/Contents/Resources /Users/caishilin/Desktop/personal/Shark/Shark/Preview\ Content/Preview\ Assets.xcassets /Users/caishilin/Desktop/personal/Shark/Shark/Assets.xcassets (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    /Applications/Xcode-26.2.0.app/Contents/Developer/usr/bin/actool /Users/caishilin/Desktop/personal/Shark/Shark/Preview\ Content/Preview\ Assets.xcassets /Users/caishilin/Desktop/personal/Shark/Shark/Assets.xcassets --compile /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --accent-color AccentColor --enable-on-demand-resources NO --development-region en --target-device mac --minimum-deployment-target 15.2 --platform macosx
+/* com.apple.actool.compilation-results */
+/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/assetcatalog_generated_info.plist_thinned
+/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/assetcatalog_output/thinned/AppIcon.icns
+/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/assetcatalog_output/thinned/Assets.car
+
+
+LinkAssetCatalog /Users/caishilin/Desktop/personal/Shark/Shark/Preview\ Content/Preview\ Assets.xcassets /Users/caishilin/Desktop/personal/Shark/Shark/Assets.xcassets (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    builtin-linkAssetCatalog --thinned /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/assetcatalog_output/thinned --thinned-dependencies /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/assetcatalog_generated_info.plist_unthinned --output /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.app/Contents/Resources --plist-output /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.app/Contents/Resources/AppIcon.icns (in target 'Shark' from project 'Shark')
+note: Emplaced /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.app/Contents/Resources/Assets.car (in target 'Shark' from project 'Shark')
+
+ProcessInfoPlistFile /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.app/Contents/Info.plist /Users/caishilin/Desktop/personal/Shark/Shark/Info.plist (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    builtin-infoPlistUtility /Users/caishilin/Desktop/personal/Shark/Shark/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.app/Contents/PkgInfo -expandbuildsettings -platform macosx -additionalcontentfile /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/assetcatalog_generated_info.plist -scanforprivacyfile /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.app/Contents/Frameworks/Sparkle.framework -o /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.app/Contents/Info.plist
+
+SwiftDriver Shark normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    builtin-SwiftDriver -- /Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name SharkSpace -Onone -enforce-exclusivity\=checked @/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/SharkSpace.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -target arm64-apple-macos15.2 -g -module-cache-path /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/caishilin/Desktop/personal/Shark/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug -F /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug -emit-localized-strings -emit-localized-strings-path /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64 -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/caishilin/Desktop/personal/Shark/build/SDKStatCaches.noindex/macosx26.2-25C57-8e261bc56bcf93cdf4ad792911627a89.sdkstatcache -output-file-map /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/Shark-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex -sdk-module-cache-path /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/SharkSpace.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/Shark_const_extract_protocols.json -Xcc -iquote -Xcc /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/SharkSpace-generated-files.hmap -Xcc -I/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/SharkSpace-own-target-headers.hmap -Xcc -I/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/SharkSpace-all-target-headers.hmap -Xcc -iquote -Xcc /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/SharkSpace-project-headers.hmap -Xcc -I/Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/include -Xcc -I/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/DerivedSources-normal/arm64 -Xcc -I/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/DerivedSources/arm64 -Xcc -I/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/SharkSpace-Swift.h -working-directory /Users/caishilin/Desktop/personal/Shark -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/_Builtin_float-2LCU42NJXQTI8FSAZC6E1B0OU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/_Builtin_stdarg-6A439PWICY421FRQBXTRVMMIV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/SwiftShims-24E8FEORM2GZ3S5KUHG29D1ME.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/_SwiftConcurrencyShims-AKF4PPIBWVNLRWW0H7RM5LN9Q.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/_AvailabilityInternal-1P519JL15ZIBZ7ZKHHKOVRICK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/ptrcheck-9L5KFJIZ6I51BMVRO0XJESQQH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/_Builtin_stdbool-3Z6UALTXUXU3ZIDCB6QRVP067.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/DeveloperToolsSupport-11BAE9I920E1SXMU96K7OS21A.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/ptrauth-LELVLJ6EOFT0VHIOMTHG0VNE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/_Builtin_stddef-DGOT3AGUNADQKIJC5WE8YQN6W.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/_DarwinFoundation1-BTRNE5RRFC4N8QZ85H865R333.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/_DarwinFoundation2-788C1VMPJKV5C1UQH04J38C6V.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/_Builtin_limits-6LFR72IAN2YIKKPUUYLJYETBV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/_Builtin_tgmath-2VJ8ABHIGXK565O0NFXDQ2KWG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/_Builtin_stdint-3DB4LJ81X1SPQFYM082PNBSMY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/sys_types-4R8UBV058DDDVNX9B5NJSC8NX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/_Builtin_stdatomic-2KO4OZS6P3U5BA7A1128ILJM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/OpenGL-7B307AKUIUNDYBAR5Y2UIETIT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/libDER-50REWTC5JAZ6CLFXBSE4R6K05.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/_Builtin_intrinsics-E1AVJRD7XTE142YGFR7FVGVIX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/_DarwinFoundation3-C5VFLM69PZTYRZQD1FRZDIKH9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/_Builtin_inttypes-9EJ10RUWEODVUJ7L8OHNNL438.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/Darwin-BCMXHWQ3G661WVP7FIP9SG178.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/simd-D5SXYJCZASIAKRXOVK4R4LI64.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/libkern-3A6IX0LHYYV610VBXOPJ4K54P.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/CUPS-4AYN0TG0PDDF2IP0XC4I93F38.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/launch-AKWSNV6OGJJXD4P951H2O0642.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/MachO-7SNN76Z5P81RIFZQY7FIEO9VU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/ObjectiveC-7Z9FP204ZTQCORBUANRSVPN18.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/Spatial-3QALG26545TKQ9E0W648SF69A.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/os_object-30ZA2NDE44XLJBC5YULF2DUQN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/os_workgroup-CW8FJEP3JXM4CSDO8B5BPQ301.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/Dispatch-4ED88GE559PPMDF8DT0AX8BC8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/CoreFoundation-83FBGRKZQVN1JRNFUDGYPUNQS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/XPC-7MCW812GEOLT481HB0O6ZVF0X.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/os-CQPES10U3V60X9DJZGEP1BQLP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/ColorSync-94RKA5B7Z8MZMOI69D7M4SSAR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/IOKit-ABVPGSN5H1YAL5ZBZAL09BMNO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/Security-DCON9RHN255ZCLB177RN3P343.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/CFNetwork-9E07AT177X03BBZDX3F3MFMMJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/DiskArbitration-7T5J5LD398IDL7DG0W10DEAXH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/CoreGraphics-CH8FK2FKZJI6XDAJ3MNM4QCI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/CoreServices-7EV4EDERF6BRR7RYK18Y0YXBO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/ImageIO-6BHHQTA9HKPHSUW5AXWN2EN6I.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/CoreText-1IJVHZUKXOOYS71R362YL6UHV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/Foundation-BTD5JJKNIN0F2PKFLVLD9XQE8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/DataDetection-91BIPH2KX6BXBACOELRFR3I4O.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/UniformTypeIdentifiers-3FZ5BJ799VXS88L1FZ9C4DVV4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/Symbols-A6N6T8W6UZHOVM1XAGQA6ZPBL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/OSLog-1RYIEEHWKQUUFY3W9JD05HP83.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/CoreTransferable-A4R9UZ278T5YKDIIMG9A3CWLH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/Accessibility-A991TBU5RYABXLXOOTJ64TAC7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/ApplicationServices-C04TBZ4N0RRT49KZLBBJ9B71C.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/CoreData-CMXD2CQGB0F15VJX7RAW9IYHL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/Sparkle-DJL0RR6R0TQPYR3X5MHW6926S.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/IOSurface-3NCVP3KQ14BQH1JWEGE8ZXBSE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/Metal-6C71MUDL4OJOQ3J92X9KC6A4Y.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/CoreVideo-BYFNRU04FQHCBUL304F0AB9Y.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/QuartzCore-1CBQGC8F0R60JNMWVC7XJYINV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/CoreImage-EVWY3RL6D117HEW67ZJK3V9XQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/SwiftUICore-41T7UQGVWD3S792FKIJGGGTSN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/AppKit-3Z8K6LCECD4NAG3LOZWV2ICI4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/SwiftUI-2M44V2426JS4CZDSVAWZM2FA.pcm
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ SharkSpace (in target 'Shark' from project 'Shark')
+
+EmitSwiftModule normal arm64 (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+
+SwiftCompile normal arm64 Compiling\ WorkspaceStore.swift,\ ContentView.swift,\ SharkApp.swift,\ GeneratedAssetSymbols.swift /Users/caishilin/Desktop/personal/Shark/Shark/Views/WorkspaceStore.swift /Users/caishilin/Desktop/personal/Shark/Shark/ContentView.swift /Users/caishilin/Desktop/personal/Shark/Shark/SharkApp.swift /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'Shark' from project 'Shark')
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/Views/WorkspaceStore.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/ContentView.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/SharkApp.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+/Users/caishilin/Desktop/personal/Shark/Shark/SharkApp.swift:83:21: warning: call to main actor-isolated instance method 'isSettingsWindow' in a synchronous nonisolated context
+            if self.isSettingsWindow(window) {
+                    ^
+/Users/caishilin/Desktop/personal/Shark/Shark/SharkApp.swift:147:18: note: calls to instance method 'isSettingsWindow' from outside of its actor context are implicitly asynchronous
+    private func isSettingsWindow(_ window: NSWindow) -> Bool {
+                 ^
+/Users/caishilin/Desktop/personal/Shark/Shark/SharkApp.swift:84:22: warning: main actor-isolated property 'settingsWindow' can not be mutated from a Sendable closure
+                self.settingsWindow = window
+                     ^
+/Users/caishilin/Desktop/personal/Shark/Shark/SharkApp.swift:45:17: note: mutation of this property is only permitted within the actor
+    private var settingsWindow: NSWindow?
+                ^
+/Users/caishilin/Desktop/personal/Shark/Shark/SharkApp.swift:89:21: warning: call to main actor-isolated instance method 'isMainContentWindow' in a synchronous nonisolated context
+            if self.isMainContentWindow(window) {
+                    ^
+/Users/caishilin/Desktop/personal/Shark/Shark/SharkApp.swift:129:18: note: calls to instance method 'isMainContentWindow' from outside of its actor context are implicitly asynchronous
+    private func isMainContentWindow(_ window: NSWindow) -> Bool {
+                 ^
+/Users/caishilin/Desktop/personal/Shark/Shark/SharkApp.swift:90:22: warning: main actor-isolated property 'mainWindow' can not be mutated from a Sendable closure
+                self.mainWindow = window
+                     ^
+/Users/caishilin/Desktop/personal/Shark/Shark/SharkApp.swift:44:17: note: mutation of this property is only permitted within the actor
+    private var mainWindow: NSWindow?
+                ^
+/Users/caishilin/Desktop/personal/Shark/Shark/SharkApp.swift:96:21: warning: call to main actor-isolated instance method 'isContentWindow' in a synchronous nonisolated context
+            if self.isContentWindow(window) && window != self.mainWindow {
+                    ^
+/Users/caishilin/Desktop/personal/Shark/Shark/SharkApp.swift:167:18: note: calls to instance method 'isContentWindow' from outside of its actor context are implicitly asynchronous
+    private func isContentWindow(_ window: NSWindow) -> Bool {
+                 ^
+/Users/caishilin/Desktop/personal/Shark/Shark/SharkApp.swift:96:63: warning: main actor-isolated property 'mainWindow' can not be referenced from a nonisolated autoclosure
+            if self.isContentWindow(window) && window != self.mainWindow {
+                                                              ^
+/Users/caishilin/Desktop/personal/Shark/Shark/SharkApp.swift:44:17: note: property declared here
+    private var mainWindow: NSWindow?
+                ^
+/Users/caishilin/Desktop/personal/Shark/Shark/SharkApp.swift:112:31: warning: main actor-isolated property 'mainWindow' can not be referenced from a Sendable closure
+            if window == self.mainWindow {
+                              ^
+/Users/caishilin/Desktop/personal/Shark/Shark/SharkApp.swift:44:17: note: property declared here
+    private var mainWindow: NSWindow?
+                ^
+/Users/caishilin/Desktop/personal/Shark/Shark/SharkApp.swift:113:22: warning: main actor-isolated property 'mainWindow' can not be mutated from a Sendable closure
+                self.mainWindow = nil
+                     ^
+/Users/caishilin/Desktop/personal/Shark/Shark/SharkApp.swift:44:17: note: mutation of this property is only permitted within the actor
+    private var mainWindow: NSWindow?
+                ^
+/Users/caishilin/Desktop/personal/Shark/Shark/SharkApp.swift:114:38: warning: main actor-isolated property 'settingsWindow' can not be referenced from a Sendable closure
+            } else if window == self.settingsWindow {
+                                     ^
+/Users/caishilin/Desktop/personal/Shark/Shark/SharkApp.swift:45:17: note: property declared here
+    private var settingsWindow: NSWindow?
+                ^
+/Users/caishilin/Desktop/personal/Shark/Shark/SharkApp.swift:115:22: warning: main actor-isolated property 'settingsWindow' can not be mutated from a Sendable closure
+                self.settingsWindow = nil
+                     ^
+/Users/caishilin/Desktop/personal/Shark/Shark/SharkApp.swift:45:17: note: mutation of this property is only permitted within the actor
+    private var settingsWindow: NSWindow?
+                ^
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+
+SwiftCompile normal arm64 Compiling\ ComponentSearchFilter.swift,\ ComponentSelectorView.swift,\ ComponentValidationView.swift,\ DependencyListView.swift /Users/caishilin/Desktop/personal/Shark/Shark/Views/ComponentSearchFilter.swift /Users/caishilin/Desktop/personal/Shark/Shark/Views/ComponentSelectorView.swift /Users/caishilin/Desktop/personal/Shark/Shark/Views/ComponentValidationView.swift /Users/caishilin/Desktop/personal/Shark/Shark/Views/DependencyListView.swift (in target 'Shark' from project 'Shark')
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/Views/ComponentSearchFilter.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+/Users/caishilin/Desktop/personal/Shark/Shark/Views/ComponentSearchFilter.swift:118:78: warning: backward matching of the unlabeled trailing closure is deprecated; label the argument with 'onSearch' to suppress this warning
+                SearchBar(text: $searchText, placeholder: searchPlaceholder) {
+                                                                           ~ ^
+                                                                           , onSearch: 
+/Users/caishilin/Desktop/personal/Shark/Shark/Views/ComponentSearchFilter.swift:19:5: note: 'init(text:placeholder:onClear:onSearch:)' declared here
+    init(
+    ^
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/Views/ComponentSelectorView.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/Views/ComponentValidationView.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/Views/DependencyListView.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+
+SwiftCompile normal arm64 Compiling\ Folder.swift,\ GitRepositoryStatus.swift,\ VenomDependency.swift,\ VirtualWorkspaceFile.swift /Users/caishilin/Desktop/personal/Shark/Shark/Models/Folder.swift /Users/caishilin/Desktop/personal/Shark/Shark/Models/GitRepositoryStatus.swift /Users/caishilin/Desktop/personal/Shark/Shark/Models/VenomDependency.swift /Users/caishilin/Desktop/personal/Shark/Shark/Models/VirtualWorkspaceFile.swift (in target 'Shark' from project 'Shark')
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/Models/Folder.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/Models/GitRepositoryStatus.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/Models/VenomDependency.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/Models/VirtualWorkspaceFile.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+
+SwiftCompile normal arm64 Compiling\ SettingsView.swift,\ WorkspaceGitOverviewView.swift,\ WorkspaceGitStatusStore.swift,\ WorkspaceListView.swift /Users/caishilin/Desktop/personal/Shark/Shark/Views/SettingsView.swift /Users/caishilin/Desktop/personal/Shark/Shark/Views/WorkspaceGitOverviewView.swift /Users/caishilin/Desktop/personal/Shark/Shark/Views/WorkspaceGitStatusStore.swift /Users/caishilin/Desktop/personal/Shark/Shark/Views/WorkspaceListView.swift (in target 'Shark' from project 'Shark')
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/Views/SettingsView.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+/Users/caishilin/Desktop/personal/Shark/Shark/Views/SettingsView.swift:282:16: warning: 'allowedFileTypes' was deprecated in macOS 12.0: Use -allowedContentTypes instead
+        dialog.allowedFileTypes = ["app"]
+               ^
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/Views/WorkspaceGitOverviewView.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/Views/WorkspaceGitStatusStore.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/Views/WorkspaceListView.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+
+SwiftCompile normal arm64 Compiling\ WorkspaceOpener.swift,\ XcodeOpener.swift,\ AuthorizationPanel.swift,\ ComponentGitPanel.swift /Users/caishilin/Desktop/personal/Shark/Shark/Utilities/WorkspaceOpener.swift /Users/caishilin/Desktop/personal/Shark/Shark/Utilities/XcodeOpener.swift /Users/caishilin/Desktop/personal/Shark/Shark/Views/AuthorizationPanel.swift /Users/caishilin/Desktop/personal/Shark/Shark/Views/ComponentGitPanel.swift (in target 'Shark' from project 'Shark')
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/Utilities/WorkspaceOpener.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/Utilities/XcodeOpener.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/Views/AuthorizationPanel.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/Views/ComponentGitPanel.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+
+SwiftCompile normal arm64 Compiling\ UpdateManager.swift,\ ValidationManager.swift,\ VenomfileParser.swift,\ WorkspaceManager.swift /Users/caishilin/Desktop/personal/Shark/Shark/Utilities/UpdateManager.swift /Users/caishilin/Desktop/personal/Shark/Shark/Utilities/ValidationManager.swift /Users/caishilin/Desktop/personal/Shark/Shark/Utilities/VenomfileParser.swift /Users/caishilin/Desktop/personal/Shark/Shark/Utilities/WorkspaceManager.swift (in target 'Shark' from project 'Shark')
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/Utilities/UpdateManager.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/Utilities/ValidationManager.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/Utilities/VenomfileParser.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/Utilities/WorkspaceManager.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+
+SwiftCompile normal arm64 Compiling\ ForkOpener.swift,\ GitManager.swift,\ KeyboardManager.swift,\ Log.swift /Users/caishilin/Desktop/personal/Shark/Shark/Utilities/ForkOpener.swift /Users/caishilin/Desktop/personal/Shark/Shark/Utilities/GitManager.swift /Users/caishilin/Desktop/personal/Shark/Shark/Utilities/KeyboardManager.swift /Users/caishilin/Desktop/personal/Shark/Shark/Utilities/Log.swift (in target 'Shark' from project 'Shark')
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/Utilities/ForkOpener.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+/Users/caishilin/Desktop/personal/Shark/Shark/Utilities/ForkOpener.swift:92:15: warning: result of call to 'quitFork()' is unused
+        await quitFork()
+              ^       ~~
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/Utilities/GitManager.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/Utilities/KeyboardManager.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/Utilities/Log.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+
+SwiftCompile normal arm64 Compiling\ SettingsManager.swift,\ SourceTreeOpener.swift,\ SymlinkManager.swift,\ TerminalOpener.swift /Users/caishilin/Desktop/personal/Shark/Shark/Utilities/SettingsManager.swift /Users/caishilin/Desktop/personal/Shark/Shark/Utilities/SourceTreeOpener.swift /Users/caishilin/Desktop/personal/Shark/Shark/Utilities/SymlinkManager.swift /Users/caishilin/Desktop/personal/Shark/Shark/Utilities/TerminalOpener.swift (in target 'Shark' from project 'Shark')
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/Utilities/SettingsManager.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+/Users/caishilin/Desktop/personal/Shark/Shark/Utilities/SettingsManager.swift:33:21: warning: variable 'bookmarks' was never mutated; consider changing to 'let' constant
+                var bookmarks: [String: Data] = [oldPath: oldBookmark]
+                ~~~ ^
+                let
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/Utilities/SourceTreeOpener.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/Utilities/SymlinkManager.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/Utilities/TerminalOpener.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+
+SwiftCompile normal arm64 Compiling\ Workspace.swift,\ AlertManager.swift,\ AuthorizationManager.swift,\ FileDialogHelper.swift /Users/caishilin/Desktop/personal/Shark/Shark/Models/Workspace.swift /Users/caishilin/Desktop/personal/Shark/Shark/Utilities/AlertManager.swift /Users/caishilin/Desktop/personal/Shark/Shark/Utilities/AuthorizationManager.swift /Users/caishilin/Desktop/personal/Shark/Shark/Utilities/FileDialogHelper.swift (in target 'Shark' from project 'Shark')
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/Models/Workspace.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/Utilities/AlertManager.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+/Users/caishilin/Desktop/personal/Shark/Shark/Utilities/AlertManager.swift:200:20: warning: immutable value 'action' was never used; consider replacing with '_' or removing it
+            if let action = alert.action, let actionTitle = alert.actionTitle {
+               ~~~~^~~~~~
+               _
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/Utilities/AuthorizationManager.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/Utilities/FileDialogHelper.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+
+SwiftCompile normal arm64 Compiling\ FolderListView.swift,\ GitStatusValueView.swift,\ MainWorkspaceView.swift,\ RenameWorkspaceView.swift /Users/caishilin/Desktop/personal/Shark/Shark/Views/FolderListView.swift /Users/caishilin/Desktop/personal/Shark/Shark/Views/GitStatusValueView.swift /Users/caishilin/Desktop/personal/Shark/Shark/Views/MainWorkspaceView.swift /Users/caishilin/Desktop/personal/Shark/Shark/Views/RenameWorkspaceView.swift (in target 'Shark' from project 'Shark')
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/Views/FolderListView.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/Views/GitStatusValueView.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/Views/MainWorkspaceView.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/Views/RenameWorkspaceView.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for SharkSpace (in target 'Shark' from project 'Shark')
+
+SwiftDriver\ Compilation\ Requirements Shark normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name SharkSpace -Onone -enforce-exclusivity\=checked @/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/SharkSpace.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -target arm64-apple-macos15.2 -g -module-cache-path /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/caishilin/Desktop/personal/Shark/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug -F /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug -emit-localized-strings -emit-localized-strings-path /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64 -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/caishilin/Desktop/personal/Shark/build/SDKStatCaches.noindex/macosx26.2-25C57-8e261bc56bcf93cdf4ad792911627a89.sdkstatcache -output-file-map /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/Shark-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex -sdk-module-cache-path /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/SharkSpace.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/Shark_const_extract_protocols.json -Xcc -iquote -Xcc /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/SharkSpace-generated-files.hmap -Xcc -I/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/SharkSpace-own-target-headers.hmap -Xcc -I/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/SharkSpace-all-target-headers.hmap -Xcc -iquote -Xcc /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/SharkSpace-project-headers.hmap -Xcc -I/Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/include -Xcc -I/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/DerivedSources-normal/arm64 -Xcc -I/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/DerivedSources/arm64 -Xcc -I/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/SharkSpace-Swift.h -working-directory /Users/caishilin/Desktop/personal/Shark -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling Folder.swift, GitRepositoryStatus.swift, VenomDependency.swift, VirtualWorkspaceFile.swift (in target 'Shark' from project 'Shark')
+
+SwiftMergeGeneratedHeaders /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/DerivedSources/SharkSpace-Swift.h /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/SharkSpace-Swift.h (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    builtin-swiftHeaderTool -arch arm64 /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/SharkSpace-Swift.h -o /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/DerivedSources/SharkSpace-Swift.h
+
+Copy /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.swiftmodule/arm64-apple-macos.swiftmodule /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/SharkSpace.swiftmodule (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/SharkSpace.swiftmodule /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.swiftmodule/arm64-apple-macos.swiftmodule
+
+Copy /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.swiftmodule/arm64-apple-macos.swiftdoc /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/SharkSpace.swiftdoc (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/SharkSpace.swiftdoc /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.swiftmodule/arm64-apple-macos.swiftdoc
+
+SwiftDriverJobDiscovery normal arm64 Compiling UpdateManager.swift, ValidationManager.swift, VenomfileParser.swift, WorkspaceManager.swift (in target 'Shark' from project 'Shark')
+
+Copy /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.swiftmodule/arm64-apple-macos.abi.json /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/SharkSpace.abi.json (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/SharkSpace.abi.json /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.swiftmodule/arm64-apple-macos.abi.json
+
+Copy /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/SharkSpace.swiftsourceinfo (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/SharkSpace.swiftsourceinfo /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo
+
+SwiftDriverJobDiscovery normal arm64 Compiling Workspace.swift, AlertManager.swift, AuthorizationManager.swift, FileDialogHelper.swift (in target 'Shark' from project 'Shark')
+
+SwiftDriverJobDiscovery normal arm64 Compiling SettingsManager.swift, SourceTreeOpener.swift, SymlinkManager.swift, TerminalOpener.swift (in target 'Shark' from project 'Shark')
+
+SwiftDriverJobDiscovery normal arm64 Compiling ForkOpener.swift, GitManager.swift, KeyboardManager.swift, Log.swift (in target 'Shark' from project 'Shark')
+
+SwiftDriverJobDiscovery normal arm64 Compiling SettingsView.swift, WorkspaceGitOverviewView.swift, WorkspaceGitStatusStore.swift, WorkspaceListView.swift (in target 'Shark' from project 'Shark')
+
+SwiftDriverJobDiscovery normal arm64 Compiling WorkspaceStore.swift, ContentView.swift, SharkApp.swift, GeneratedAssetSymbols.swift (in target 'Shark' from project 'Shark')
+
+SwiftDriverJobDiscovery normal arm64 Compiling WorkspaceOpener.swift, XcodeOpener.swift, AuthorizationPanel.swift, ComponentGitPanel.swift (in target 'Shark' from project 'Shark')
+
+SwiftDriverJobDiscovery normal arm64 Compiling ComponentSearchFilter.swift, ComponentSelectorView.swift, ComponentValidationView.swift, DependencyListView.swift (in target 'Shark' from project 'Shark')
+
+SwiftDriverJobDiscovery normal arm64 Compiling FolderListView.swift, GitStatusValueView.swift, MainWorkspaceView.swift, RenameWorkspaceView.swift (in target 'Shark' from project 'Shark')
+
+SwiftDriver\ Compilation Shark normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    builtin-Swift-Compilation -- /Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name SharkSpace -Onone -enforce-exclusivity\=checked @/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/SharkSpace.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -target arm64-apple-macos15.2 -g -module-cache-path /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/caishilin/Desktop/personal/Shark/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug -F /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug -emit-localized-strings -emit-localized-strings-path /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64 -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/caishilin/Desktop/personal/Shark/build/SDKStatCaches.noindex/macosx26.2-25C57-8e261bc56bcf93cdf4ad792911627a89.sdkstatcache -output-file-map /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/Shark-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex -sdk-module-cache-path /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/SharkSpace.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/Shark_const_extract_protocols.json -Xcc -iquote -Xcc /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/SharkSpace-generated-files.hmap -Xcc -I/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/SharkSpace-own-target-headers.hmap -Xcc -I/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/SharkSpace-all-target-headers.hmap -Xcc -iquote -Xcc /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/SharkSpace-project-headers.hmap -Xcc -I/Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/include -Xcc -I/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/DerivedSources-normal/arm64 -Xcc -I/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/DerivedSources/arm64 -Xcc -I/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/SharkSpace-Swift.h -working-directory /Users/caishilin/Desktop/personal/Shark -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.app/Contents/MacOS/SharkSpace.debug.dylib normal (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    /Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos15.2 -dynamiclib -isysroot /Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -O0 -L/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug -L/Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug -F/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug -F/Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug -filelist /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/SharkSpace.LinkFileList -install_name @rpath/SharkSpace.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/../Frameworks -Xlinker -object_path_lto -Xlinker /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/SharkSpace_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -dependency_info -Xlinker /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/SharkSpace_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/SharkSpace.swiftmodule @/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/SharkSpace-linker-args.resp -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -framework Sparkle -o /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.app/Contents/MacOS/SharkSpace.debug.dylib
+
+ConstructStubExecutorLinkFileList /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/SharkSpace-ExecutorLinkFileList-normal-arm64.txt (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    construct-stub-executor-link-file-list /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.app/Contents/MacOS/SharkSpace.debug.dylib /Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/SharkSpace-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'Shark' from project 'Shark')
+
+Ld /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.app/Contents/MacOS/SharkSpace normal (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    /Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos15.2 -isysroot /Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -O0 -L/Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug -F/Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/../Frameworks -rdynamic -Xlinker -no_deduplicate -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/SharkSpace-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/SharkSpace-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/SharkSpace-ExecutorLinkFileList-normal-arm64.txt /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.app/Contents/MacOS/SharkSpace.debug.dylib -o /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.app/Contents/MacOS/SharkSpace
+
+CopySwiftLibs /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.app (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.app/Contents/MacOS/SharkSpace.debug.dylib --scan-folder /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.app/Contents/Frameworks --scan-folder /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.app/Contents/PlugIns --scan-folder /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.app/Contents/Library/SystemExtensions --scan-folder /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.app/Contents/Extensions --platform macosx --toolchain /Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.app/Contents/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+Ignoring --strip-bitcode because --sign was not passed
+
+ExtractAppIntentsMetadata (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    /Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name SharkSpace --sdk-root /Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk --xcode-version 17C52 --platform-family macOS --deployment-target 15.2 --bundle-identifier com.csl.cool.Shark --output /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.app/Contents/Resources --target-triple arm64-apple-macos15.2 --binary-file /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.app/Contents/MacOS/SharkSpace --dependency-file /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/SharkSpace_dependency_info.dat --stringsdata-file /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/SharkSpace.SwiftFileList --metadata-file-list /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/SharkSpace.DependencyMetadataFileList --static-metadata-file-list /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/SharkSpace.DependencyStaticMetadataFileList --swift-const-vals-list /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/SharkSpace.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-07 16:47:53.704 appintentsmetadataprocessor[40560:114352080] Starting appintentsmetadataprocessor export
+2026-12-07 16:47:53.706 appintentsmetadataprocessor[40560:114352080] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+RegisterExecutionPolicyException /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.app (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    builtin-RegisterExecutionPolicyException /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.app
+
+Validate /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.app (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    builtin-validationUtility /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.app -no-validate-extension -infoplist-subpath Contents/Info.plist
+
+RegisterWithLaunchServices /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.app (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    /System/Library/Frameworks/CoreServices.framework/Versions/Current/Frameworks/LaunchServices.framework/Versions/Current/Support/lsregister -f -R -trusted /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.app
+
+Touch /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.app (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    /usr/bin/touch -c /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/SharkSpace.app
+
+** BUILD SUCCEEDED ** [18.075 sec]
+

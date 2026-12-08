@@ -1,0 +1,11 @@
+本机开发验收归档，不是公开1.14.0更新包；未发布。
+1.14.0
+16
+https://ssbun.github.io/Shark/appcast.xml
+ZaGYjJuJ7HldJOoUBQ2PBZ1V467P0NZwATVfl6ZmFzg=
+drwxr-xr-x@ 8 caishilin  staff  272 Oct 28 14:38 /tmp/shark-sparkle-validation-mount/SharkSpace.app/Contents/Frameworks/Sparkle.framework
+Release DMG内完整签名验证通过（Apple Development，仅本机验收）。
+Bundle symlink count: 6
+Absolute symlinks: []
+Escaping symlinks: []
+c86841bd3e0a4f3b802152ebcbb5c8027ebca4bcbe6d12c39fe62ae8bc8063a0  /tmp/shark-sparkle-validation/SharkSpace-1.14.0_20261028T063751Z/SharkSpace-1.14.0.dmg

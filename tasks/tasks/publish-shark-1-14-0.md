@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Blocked (2026-10-27 20:38) |
+| Status | Completed (2026-10-28 15:42) |
 | Artifacts | [Artifacts](../artifacts/publish-shark-1-14-0/) |
 | Kind | Task |
 | Parent | release-all-local-changes |
@@ -16,23 +16,33 @@
 1. 补交生成中的任务/审查记录，保持全部本地改动已提交；核对GitHub身份与远端tag未占用。
 2. 用户确认发布清单后推送main和新tag，让既有工作流生成Release；回读workflow、asset、下载校验和、DMG版本/签名。
 3. GitHub同版本DMG可访问后核对npm登录身份/版本未占用，发布public/latest并回读registry和包内容；保持发布记录及最终集成验证。
-- Current artifacts: GitHub [v1.14.0](https://github.com/SSBun/Shark/releases/tag/v1.14.0) 已发布；[工作流](https://github.com/SSBun/Shark/actions/runs/40504052031) 成功；公开DMG下载、SHA256、版本/build与签名已核验。npm正式发布返回EOTP，registry latest仍1.13.0。
-- Next action: 取得当前npm一次性验证码后，先核实1.14.0未占用，再用同一发布命令附OTP重试一次；或用户在本机完成发布后回读registry。
-- Required input: 当前npm OTP，或用户自行完成npm publish的明确结果。不要将验证码写入仓库或任务记录。
+- Current artifacts: GitHub v1.14.0 与 npm @ssbun/sharkspace@1.14.0 均已公开；恢复时 npm whoami 为 ssbun，latest 已为 1.14.0。公开下载 DMG 的 SHA256 与既有已检查产物一致且 hdiutil verify 通过；npm tarball 的 SHA512 正确，全部三个文件与发布 tag 字节一致。
+- Next action: 返回父任务执行最终集成核验；不重复发布既有版本。
+- Required input: None
 
-## Block
+## Task Summary
 
-- Reason: npm登录已有效（ssbun），但正式publish返回EOTP，要求authenticator一次性验证码；没有发布1.14.0，registry latest仍1.13.0。GitHub Release已成功且验证通过。
-- Unblock when: 用户提供当前有效npm OTP或自行完成本次npm发布；重新检查目标版本真实状态后继续，禁止盲目重复发布。
+本阶段未修改代码或组件；完成既有 GitHub 发布及 npm 发布状态回读，恢复会话仅核验远端产物并更新任务记录，未再次发布。
 
 ## Target
 - [x] T1: 用户确认发布清单后，推送发布代码与 v1.14.0，GitHub Release 含可下载且校验正确的 DMG 与 SHA256
-- [ ] T2: npm @ssbun/sharkspace@1.14.0 发布成功，registry latest 与目标版本一致
+- [x] T2: npm @ssbun/sharkspace@1.14.0 发布成功，registry latest 与目标版本一致
 
 ## Result
 
-- T1: 用户恢复npm登录并允许继续后核实身份ssbun/GitHub SSBun、版本/tag未占用；原子推送main与v1.14.0，tag解析为323191bbe737b2df1cdd721bea3cf9030a5c1161。工作流40504052031成功；Release公开且非prerelease，含DMG与SHA256并已填充发布说明。无认证curl下载后shasum-c、hdiutil verify与codesign严格验证通过，App1.14.0/build16、arm64、min15.2、ent与源一致、无get-task-allow。公开DMG SHA256=5d8fa5a47db2fa1bccb367a158027546edfa46ca4a95df1e1b9301662c5a5782，与GitHub asset digest一致。见github-run.json、github-release.json、download-verification.log；ad-hoc不代表Developer ID或公证。
+- T1: 既有发布确认及GitHub发布记录保留；本次gh release view回读正式非草稿v1.14.0、DMG与SHA256两项资产。公开重新下载DMG，SHA256=5d8fa5a47db2fa1bccb367a158027546edfa46ca4a95df1e1b9301662c5a5782，与校验文件、asset digest及此前1.14.0/build16已检查产物一致；hdiutil verify通过。远端tag解引用323191bbe737b2df1cdd721bea3cf9030a5c1161，main为9610942f701c6257ef91df3639ea2a2b0f195600。ad-hoc非Developer ID且无公证；未重复发布。
+- T2: npm whoami=ssbun；官方registry version与latest均1.14.0。下载tarball并核对SHA512=7iwyZRASjo3FTPXrNhyL/b0liOYSzdEJoN9bP+yf24UlNt8IqxmbvCWcqula6VH/RFZ48XlZ0cO5DWOH6txFsw==，仅README.md、install.js、package.json，全部与v1.14.0字节一致；安装脚本指向同版本已核验GitHub DMG。不覆盖既有npm版本，未执行安装脚本。
+- Review gate: Skipped — See Review Assessment for the recorded exemption
+## Review Assessment
+
+- Schema: task-review-assessment/v1
+- Level: R0
+- State: Current
+- Reason: 本阶段发布和回读没有改动交付文件，仅更新生命周期记录，无既有Required义务；产品修改已由前两个子任务独立审查。
+- Snapshot: external:v1.14.0@323191bbe737b2df1cdd721bea3cf9030a5c1161;dmg-sha256:5d8fa5a47db2fa1bccb367a158027546edfa46ca4a95df1e1b9301662c5a5782;npm-sha512:7iwyZRASjo3FTPXrNhyL/b0liOYSzdEJoN9bP+yf24UlNt8IqxmbvCWcqula6VH/RFZ48XlZ0cO5DWOH6txFsw==
+- Evidence: T1/T2公开下载、摘要与发布tag逐文件对照；原dry-run证据由package子任务保存。
+- Task fingerprint: a5731ed5910f88724adb8a4979fb99a41c6e7ca79572082ebae114a80bd57561
 
 ## Verification
 
-- Failed: npm publish --access public --tag latest --json返回EOTP；回读registry最新及latest仍1.13.0，未声称npm发布完成。需要当前OTP或用户自行发布后核实。
+- Passed: 最终再次npm view目标版本、integrity、dist-tags，仍1.14.0/latest且摘要不变；GitHub公开下载、hdiutil verify和远端tag核对通过。未安装、未运行单元测试；后续Sparkle工作区改动排除在发布范围。

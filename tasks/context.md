@@ -67,5 +67,24 @@
 ### Relationships
 - GitHub `v*` tag 工作流通过 `npm ci --ignore-scripts` 安装构建依赖，调用现有 build-tool，以版本化 DMG 与 SHA256 创建 Release。不能在 asset 尚未存在时执行面向用户的 postinstall。
 - npm 只包含安装脚本、README 与 package.json；`install.js` 用 package version 推导对应 GitHub tag 和 DMG URL。因此 registry 发布依赖同版本公开 DMG 已就绪。
-- `NO_SIGN=1` 表示不使用证书，而不是留下半成品链接器签名：build-tool 请求 Xcode 完整 ad-hoc 签名，禁用自动注入基础 entitlement，并在打包前执行严格 codesign 验证。实际 signed entitlement 应与项目源文件一致。
-- ad-hoc 完整性通过不等于 Developer ID 身份、Gatekeeper 信任或 Apple 公证；这些是独立分发能力边界。
+- `NO_SIGN=1` 由 `createDMG` 从原始entitlements生成临时副本，仅添加Library Validation例外，要求Xcode完整ad-hoc签名、Hardened Runtime且无启用的get-task-allow；打包检查实际签名和例外。默认身份签名构建不添加此例外。CI沿用该无证书模式，EdDSA验证更新归档但不提供Developer ID、公证或Gatekeeper信任；以`build-tool.ts`实际签名参数与产物为准。
+- DMG staging 使用 `verbatimSymlinks` 保留 framework 的相对 symlink，并在复制前后严格验证签名。只验证复制前的原始 App，不能证明归档内部的 framework 可移植。
+- ad-hoc 完整性通过或 Apple Development 本机验证通过，都不等于 Developer ID 身份、Gatekeeper 信任或 Apple 公证；这些是独立分发能力边界。
+
+## CTX-sparkle-updates — Sparkle 客户端与签名 feed 边界
+- Scope: 应用级更新器、菜单/设置入口、HTTPS feed、Keychain 签名和 appcast 准备。
+- Paths: `Shark/Utilities/UpdateManager.swift`, `Shark/SharkApp.swift`, `Shark/Views/SettingsView.swift`, `Shark/Info.plist`, `docs/appcast.xml`, `scripts/sparkle-appcast.ts`, `Shark.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved`
+- Keywords: Sparkle, SPUStandardUpdaterController, SUFeedURL, SUPublicEDKey, EdDSA, Keychain, appcast, 自动更新
+- Authority: `Shark/Utilities/UpdateManager.swift`, `Shark/SharkApp.swift`, `Shark/Info.plist`, `scripts/sparkle-appcast.ts`, `scripts/build-tool.ts`, `docs/sparkle-updates.md`
+- Recheck: Sparkle pin、Info配置、updater生命周期、签名账号、公钥或feed发布方式改变时重新检查。
+
+### Relationships
+- `UpdateManager.shared` 长期持有标准 updater；`SharkApp` 在应用启动时实例化它，应用菜单和About设置页共用它。按钮状态通过Sparkle的KVO属性观察，自动检查沿用Sparkle自己的授权/偏好/调度，没有另一套版本比较或下载器。
+- `Shark/Info.plist` 显式提供 `SUFeedURL` 和 `SUPublicEDKey`，与Xcode生成字段合并。框架依赖由SPM锁定；Info.plist被排除出同步文件夹的resource成员。
+- `AppDelegate` 通过window controller所属framework bundle排除Sparkle的标准更新窗口，避免它被当作Shark主内容窗口。
+- EdDSA私钥由官方工具通过登录Keychain账号 `com.csl.cool.Shark` 读取，应用仅携带公钥；公钥的权威来源是Info.plist。私钥轮换会改变既有更新信任边界，不是丢失私钥时可自动执行的恢复。
+- `build-tool appcast` 先将本地DMG与同版本GitHub公开HTTPS资产比对SHA256，再调用官方generate_appcast并验证输出版本、递增整数build、长度和EdDSA签名；仅生成dist中的暂存feed，不覆盖或发布docs/appcast.xml。
+
+### Decision and Verification Boundaries
+- 本地feed XML、框架嵌入、签名或构建通过，都不能证明公开HTTPS feed已部署，也不能代替从含Sparkle基线A到后续B的真实升级。公开状态应从SUFeedURL和资产URL当次核验。
+- Apple Development可用于本机验证；生产分发的证书、签名链、公证与安装权限是独立条件，标准更新器不能替代它们。

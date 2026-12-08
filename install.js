@@ -5,23 +5,28 @@ const { tmpdir } = require("os");
 const { join } = require("path");
 const pkg = require("./package.json");
 
-const dmgUrl = `https://github.com/SSBun/Shark/releases/download/v${pkg.version}/SharkSpace-${pkg.version}.dmg`;
+const releaseUrl = `https://github.com/SSBun/Shark/releases/download/v${pkg.version}`;
+const dmgUrl = `${releaseUrl}/Shark-${pkg.version}.dmg`;
 const dmgPath = join(
-  mkdtempSync(join(tmpdir(), "SharkSpace-")),
-  `SharkSpace-${pkg.version}.dmg`
+  mkdtempSync(join(tmpdir(), "Shark-")),
+  `Shark-${pkg.version}.dmg`
 );
 
 async function install() {
-  console.log(`Downloading SharkSpace ${pkg.version}...`);
-  const response = await fetch(dmgUrl);
+  console.log(`Downloading Shark ${pkg.version}...`);
+  let response = await fetch(dmgUrl);
+  // Existing releases retain their original archive names.
+  if (response.status === 404) {
+    response = await fetch(`${releaseUrl}/SharkSpace-${pkg.version}.dmg`);
+  }
 
   if (!response.ok) {
-    throw new Error(`Download failed: ${response.status} ${dmgUrl}`);
+    throw new Error(`Download failed: ${response.status} ${response.url || dmgUrl}`);
   }
 
   writeFileSync(dmgPath, Buffer.from(await response.arrayBuffer()));
-  console.log("Opening SharkSpace DMG...");
-  console.log("Drag SharkSpace to Applications to install.\n");
+  console.log("Opening Shark DMG...");
+  console.log("Drag Shark to Applications to install.\n");
 
   execFile("open", [dmgPath], (err) => {
     if (err) {

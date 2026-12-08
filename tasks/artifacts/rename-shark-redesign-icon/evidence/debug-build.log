@@ -1,0 +1,267 @@
+Command line invocation:
+    /Applications/Xcode-26.2.0.app/Contents/Developer/usr/bin/xcodebuild -project Shark.xcodeproj -scheme Shark -configuration Debug -derivedDataPath build -destination platform=macOS CODE_SIGN_IDENTITY= CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO build
+
+Build settings from command line:
+    CODE_SIGN_IDENTITY = 
+    CODE_SIGNING_ALLOWED = NO
+    CODE_SIGNING_REQUIRED = NO
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  Sparkle: https://github.com/sparkle-project/Sparkle @ 2.10.1
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:macOS, arch:arm64, id:00008132-0016511C0CD9801C, name:My Mac }
+{ platform:macOS, arch:x86_64, id:00008132-0016511C0CD9801C, name:My Mac }
+note: Using codesigning identity override: 
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (2 targets)
+    Target 'Shark' in project 'Shark'
+        ➜ Explicit dependency on target 'Sparkle' in project 'Sparkle'
+    Target 'Sparkle' in project 'Sparkle' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode-26.2.0.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+ExecuteExternalTool /Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 7a5039de4bb0a7c66e97706ba4c76be1
+Build description path: /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/XCBuildData/7a5039de4bb0a7c66e97706ba4c76be1.xcbuilddata
+GenerateAssetSymbols /Users/caishilin/Desktop/personal/Shark/Shark/Preview\ Content/Preview\ Assets.xcassets /Users/caishilin/Desktop/personal/Shark/Shark/Assets.xcassets (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    /Applications/Xcode-26.2.0.app/Contents/Developer/usr/bin/actool /Users/caishilin/Desktop/personal/Shark/Shark/Preview\ Content/Preview\ Assets.xcassets /Users/caishilin/Desktop/personal/Shark/Shark/Assets.xcassets --compile /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/Shark.app/Contents/Resources --output-format human-readable-text --notices --warnings --export-dependency-info /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/assetcatalog_dependencies --output-partial-info-plist /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/assetcatalog_generated_info.plist --app-icon AppIcon --accent-color AccentColor --enable-on-demand-resources NO --development-region en --target-device mac --minimum-deployment-target 15.2 --platform macosx --bundle-identifier com.csl.cool.Shark --generate-swift-asset-symbols /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+ClangStatCache /Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk /Users/caishilin/Desktop/personal/Shark/build/SDKStatCaches.noindex/macosx26.2-25C57-8e261bc56bcf93cdf4ad792911627a89.sdkstatcache
+    cd /Users/caishilin/Desktop/personal/Shark/Shark.xcodeproj
+    /Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -o /Users/caishilin/Desktop/personal/Shark/build/SDKStatCaches.noindex/macosx26.2-25C57-8e261bc56bcf93cdf4ad792911627a89.sdkstatcache
+
+SwiftDriver Shark normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    builtin-SwiftDriver -- /Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Shark -Onone -enforce-exclusivity\=checked @/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/Shark.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -target arm64-apple-macos15.2 -g -module-cache-path /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/caishilin/Desktop/personal/Shark/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug -F /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug -emit-localized-strings -emit-localized-strings-path /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64 -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/caishilin/Desktop/personal/Shark/build/SDKStatCaches.noindex/macosx26.2-25C57-8e261bc56bcf93cdf4ad792911627a89.sdkstatcache -output-file-map /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/Shark-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex -sdk-module-cache-path /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/Shark.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/Shark_const_extract_protocols.json -Xcc -iquote -Xcc /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Shark-generated-files.hmap -Xcc -I/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Shark-own-target-headers.hmap -Xcc -I/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Shark-all-target-headers.hmap -Xcc -iquote -Xcc /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Shark-project-headers.hmap -Xcc -I/Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/include -Xcc -I/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/DerivedSources-normal/arm64 -Xcc -I/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/DerivedSources/arm64 -Xcc -I/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/Shark-Swift.h -working-directory /Users/caishilin/Desktop/personal/Shark -experimental-emit-module-separately -disable-cmo
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ Shark (in target 'Shark' from project 'Shark')
+
+EmitSwiftModule normal arm64 (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for Shark (in target 'Shark' from project 'Shark')
+
+SwiftDriver\ Compilation\ Requirements Shark normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Shark -Onone -enforce-exclusivity\=checked @/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/Shark.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -target arm64-apple-macos15.2 -g -module-cache-path /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/caishilin/Desktop/personal/Shark/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug -F /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug -emit-localized-strings -emit-localized-strings-path /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64 -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/caishilin/Desktop/personal/Shark/build/SDKStatCaches.noindex/macosx26.2-25C57-8e261bc56bcf93cdf4ad792911627a89.sdkstatcache -output-file-map /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/Shark-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex -sdk-module-cache-path /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/Shark.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/Shark_const_extract_protocols.json -Xcc -iquote -Xcc /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Shark-generated-files.hmap -Xcc -I/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Shark-own-target-headers.hmap -Xcc -I/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Shark-all-target-headers.hmap -Xcc -iquote -Xcc /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Shark-project-headers.hmap -Xcc -I/Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/include -Xcc -I/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/DerivedSources-normal/arm64 -Xcc -I/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/DerivedSources/arm64 -Xcc -I/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/Shark-Swift.h -working-directory /Users/caishilin/Desktop/personal/Shark -experimental-emit-module-separately -disable-cmo
+
+SwiftCompile normal arm64 Compiling\ GeneratedAssetSymbols.swift /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'Shark' from project 'Shark')
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling GeneratedAssetSymbols.swift (in target 'Shark' from project 'Shark')
+
+SwiftCompile normal arm64 Compiling\ WorkspaceListView.swift /Users/caishilin/Desktop/personal/Shark/Shark/Views/WorkspaceListView.swift (in target 'Shark' from project 'Shark')
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/Views/WorkspaceListView.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+
+SwiftCompile normal arm64 Compiling\ MainWorkspaceView.swift,\ RenameWorkspaceView.swift /Users/caishilin/Desktop/personal/Shark/Shark/Views/MainWorkspaceView.swift /Users/caishilin/Desktop/personal/Shark/Shark/Views/RenameWorkspaceView.swift (in target 'Shark' from project 'Shark')
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/Views/MainWorkspaceView.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/Views/RenameWorkspaceView.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+
+SwiftCompile normal arm64 Compiling\ ComponentValidationView.swift,\ DependencyListView.swift /Users/caishilin/Desktop/personal/Shark/Shark/Views/ComponentValidationView.swift /Users/caishilin/Desktop/personal/Shark/Shark/Views/DependencyListView.swift (in target 'Shark' from project 'Shark')
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/Views/ComponentValidationView.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/Views/DependencyListView.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+
+SwiftCompile normal arm64 Compiling\ AlertManager.swift,\ SourceTreeOpener.swift /Users/caishilin/Desktop/personal/Shark/Shark/Utilities/AlertManager.swift /Users/caishilin/Desktop/personal/Shark/Shark/Utilities/SourceTreeOpener.swift (in target 'Shark' from project 'Shark')
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/Utilities/AlertManager.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+/Users/caishilin/Desktop/personal/Shark/Shark/Utilities/AlertManager.swift:200:20: warning: immutable value 'action' was never used; consider replacing with '_' or removing it
+            if let action = alert.action, let actionTitle = alert.actionTitle {
+               ~~~~^~~~~~
+               _
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/Utilities/SourceTreeOpener.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+
+SwiftCompile normal arm64 Compiling\ FolderListView.swift,\ GitStatusValueView.swift /Users/caishilin/Desktop/personal/Shark/Shark/Views/FolderListView.swift /Users/caishilin/Desktop/personal/Shark/Shark/Views/GitStatusValueView.swift (in target 'Shark' from project 'Shark')
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/Views/FolderListView.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/Views/GitStatusValueView.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+
+SwiftCompile normal arm64 Compiling\ AuthorizationPanel.swift,\ ComponentGitPanel.swift /Users/caishilin/Desktop/personal/Shark/Shark/Views/AuthorizationPanel.swift /Users/caishilin/Desktop/personal/Shark/Shark/Views/ComponentGitPanel.swift (in target 'Shark' from project 'Shark')
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/Views/AuthorizationPanel.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/Views/ComponentGitPanel.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+
+SwiftCompile normal arm64 Compiling\ ComponentSearchFilter.swift,\ ComponentSelectorView.swift /Users/caishilin/Desktop/personal/Shark/Shark/Views/ComponentSearchFilter.swift /Users/caishilin/Desktop/personal/Shark/Shark/Views/ComponentSelectorView.swift (in target 'Shark' from project 'Shark')
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/Views/ComponentSearchFilter.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+/Users/caishilin/Desktop/personal/Shark/Shark/Views/ComponentSearchFilter.swift:118:78: warning: backward matching of the unlabeled trailing closure is deprecated; label the argument with 'onSearch' to suppress this warning
+                SearchBar(text: $searchText, placeholder: searchPlaceholder) {
+                                                                           ~ ^
+                                                                           , onSearch: 
+/Users/caishilin/Desktop/personal/Shark/Shark/Views/ComponentSearchFilter.swift:19:5: note: 'init(text:placeholder:onClear:onSearch:)' declared here
+    init(
+    ^
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/Views/ComponentSelectorView.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+
+SwiftCompile normal arm64 Compiling\ SettingsView.swift /Users/caishilin/Desktop/personal/Shark/Shark/Views/SettingsView.swift (in target 'Shark' from project 'Shark')
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/Views/SettingsView.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+/Users/caishilin/Desktop/personal/Shark/Shark/Views/SettingsView.swift:282:16: warning: 'allowedFileTypes' was deprecated in macOS 12.0: Use -allowedContentTypes instead
+        dialog.allowedFileTypes = ["app"]
+               ^
+
+SwiftCompile normal arm64 Compiling\ WorkspaceGitOverviewView.swift /Users/caishilin/Desktop/personal/Shark/Shark/Views/WorkspaceGitOverviewView.swift (in target 'Shark' from project 'Shark')
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/Views/WorkspaceGitOverviewView.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+
+SwiftCompile normal arm64 Compiling\ ContentView.swift /Users/caishilin/Desktop/personal/Shark/Shark/ContentView.swift (in target 'Shark' from project 'Shark')
+
+SwiftCompile normal arm64 /Users/caishilin/Desktop/personal/Shark/Shark/ContentView.swift (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling ContentView.swift (in target 'Shark' from project 'Shark')
+
+SwiftDriverJobDiscovery normal arm64 Compiling WorkspaceGitOverviewView.swift (in target 'Shark' from project 'Shark')
+
+SwiftDriverJobDiscovery normal arm64 Compiling AlertManager.swift, SourceTreeOpener.swift (in target 'Shark' from project 'Shark')
+
+SwiftDriverJobDiscovery normal arm64 Compiling MainWorkspaceView.swift, RenameWorkspaceView.swift (in target 'Shark' from project 'Shark')
+
+SwiftDriverJobDiscovery normal arm64 Compiling SettingsView.swift (in target 'Shark' from project 'Shark')
+
+SwiftDriverJobDiscovery normal arm64 Compiling AuthorizationPanel.swift, ComponentGitPanel.swift (in target 'Shark' from project 'Shark')
+
+SwiftDriverJobDiscovery normal arm64 Compiling WorkspaceListView.swift (in target 'Shark' from project 'Shark')
+
+SwiftDriverJobDiscovery normal arm64 Compiling ComponentSearchFilter.swift, ComponentSelectorView.swift (in target 'Shark' from project 'Shark')
+
+SwiftDriverJobDiscovery normal arm64 Compiling ComponentValidationView.swift, DependencyListView.swift (in target 'Shark' from project 'Shark')
+
+SwiftDriverJobDiscovery normal arm64 Compiling FolderListView.swift, GitStatusValueView.swift (in target 'Shark' from project 'Shark')
+
+SwiftDriver\ Compilation Shark normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    builtin-Swift-Compilation -- /Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Shark -Onone -enforce-exclusivity\=checked @/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/Shark.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -target arm64-apple-macos15.2 -g -module-cache-path /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/caishilin/Desktop/personal/Shark/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug -F /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug -emit-localized-strings -emit-localized-strings-path /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64 -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/caishilin/Desktop/personal/Shark/build/SDKStatCaches.noindex/macosx26.2-25C57-8e261bc56bcf93cdf4ad792911627a89.sdkstatcache -output-file-map /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/Shark-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex -sdk-module-cache-path /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/Shark.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/caishilin/Desktop/personal/Shark/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/Shark_const_extract_protocols.json -Xcc -iquote -Xcc /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Shark-generated-files.hmap -Xcc -I/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Shark-own-target-headers.hmap -Xcc -I/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Shark-all-target-headers.hmap -Xcc -iquote -Xcc /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Shark-project-headers.hmap -Xcc -I/Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/include -Xcc -I/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/DerivedSources-normal/arm64 -Xcc -I/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/DerivedSources/arm64 -Xcc -I/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/Shark-Swift.h -working-directory /Users/caishilin/Desktop/personal/Shark -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/Shark.app/Contents/MacOS/Shark.debug.dylib normal (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    /Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos15.2 -dynamiclib -isysroot /Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -O0 -L/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug -L/Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug -F/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug -F/Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug -filelist /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/Shark.LinkFileList -install_name @rpath/Shark.debug.dylib -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/../Frameworks -Xlinker -object_path_lto -Xlinker /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/Shark_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -dependency_info -Xlinker /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/Shark_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/Shark.swiftmodule @/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/Shark-linker-args.resp -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -framework Sparkle -o /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/Shark.app/Contents/MacOS/Shark.debug.dylib
+
+ConstructStubExecutorLinkFileList /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Shark-ExecutorLinkFileList-normal-arm64.txt (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    construct-stub-executor-link-file-list /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/Shark.app/Contents/MacOS/Shark.debug.dylib /Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Shark-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'Shark' from project 'Shark')
+
+CompileAssetCatalogVariant thinned /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/Shark.app/Contents/Resources /Users/caishilin/Desktop/personal/Shark/Shark/Preview\ Content/Preview\ Assets.xcassets /Users/caishilin/Desktop/personal/Shark/Shark/Assets.xcassets (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    /Applications/Xcode-26.2.0.app/Contents/Developer/usr/bin/actool /Users/caishilin/Desktop/personal/Shark/Shark/Preview\ Content/Preview\ Assets.xcassets /Users/caishilin/Desktop/personal/Shark/Shark/Assets.xcassets --compile /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --accent-color AccentColor --enable-on-demand-resources NO --development-region en --target-device mac --minimum-deployment-target 15.2 --platform macosx
+/* com.apple.actool.compilation-results */
+/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/assetcatalog_generated_info.plist_thinned
+/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/assetcatalog_output/thinned/AppIcon.icns
+/Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/assetcatalog_output/thinned/Assets.car
+
+
+Copy /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/Shark.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/Shark.swiftsourceinfo (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/Shark.swiftsourceinfo /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/Shark.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo
+
+Ld /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/Shark.app/Contents/MacOS/Shark normal (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    /Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos15.2 -isysroot /Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk -O0 -L/Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug -F/Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/../Frameworks -rdynamic -Xlinker -no_deduplicate -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Shark-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Shark-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Shark-ExecutorLinkFileList-normal-arm64.txt /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/Shark.app/Contents/MacOS/Shark.debug.dylib -o /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/Shark.app/Contents/MacOS/Shark
+
+Copy /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/Shark.swiftmodule/arm64-apple-macos.swiftmodule /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/Shark.swiftmodule (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/Shark.swiftmodule /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/Shark.swiftmodule/arm64-apple-macos.swiftmodule
+
+Copy /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/Shark.swiftmodule/arm64-apple-macos.abi.json /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/Shark.abi.json (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/Shark.abi.json /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/Shark.swiftmodule/arm64-apple-macos.abi.json
+
+Copy /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/Shark.swiftmodule/arm64-apple-macos.swiftdoc /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/Shark.swiftdoc (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/Shark.swiftdoc /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/Shark.swiftmodule/arm64-apple-macos.swiftdoc
+
+LinkAssetCatalog /Users/caishilin/Desktop/personal/Shark/Shark/Preview\ Content/Preview\ Assets.xcassets /Users/caishilin/Desktop/personal/Shark/Shark/Assets.xcassets (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    builtin-linkAssetCatalog --thinned /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/assetcatalog_output/thinned --thinned-dependencies /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/assetcatalog_generated_info.plist_unthinned --output /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/Shark.app/Contents/Resources --plist-output /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/Shark.app/Contents/Resources/Assets.car (in target 'Shark' from project 'Shark')
+note: Emplaced /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/Shark.app/Contents/Resources/AppIcon.icns (in target 'Shark' from project 'Shark')
+
+ProcessInfoPlistFile /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/Shark.app/Contents/Info.plist /Users/caishilin/Desktop/personal/Shark/Shark/Info.plist (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    builtin-infoPlistUtility /Users/caishilin/Desktop/personal/Shark/Shark/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/Shark.app/Contents/PkgInfo -expandbuildsettings -platform macosx -additionalcontentfile /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/assetcatalog_generated_info.plist -scanforprivacyfile /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/Shark.app/Contents/Frameworks/Sparkle.framework -o /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/Shark.app/Contents/Info.plist
+
+CopySwiftLibs /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/Shark.app (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/Shark.app/Contents/MacOS/Shark.debug.dylib --scan-folder /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/Shark.app/Contents/Frameworks --scan-folder /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/Shark.app/Contents/PlugIns --scan-folder /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/Shark.app/Contents/Library/SystemExtensions --scan-folder /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/Shark.app/Contents/Extensions --platform macosx --toolchain /Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/Shark.app/Contents/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+Ignoring --strip-bitcode because --sign was not passed
+
+ExtractAppIntentsMetadata (in target 'Shark' from project 'Shark')
+    cd /Users/caishilin/Desktop/personal/Shark
+    /Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode-26.2.0.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name Shark --sdk-root /Applications/Xcode-26.2.0.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.2.sdk --xcode-version 17C52 --platform-family macOS --deployment-target 15.2 --bundle-identifier com.csl.cool.Shark --output /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/Shark.app/Contents/Resources --target-triple arm64-apple-macos15.2 --binary-file /Users/caishilin/Desktop/personal/Shark/build/Build/Products/Debug/Shark.app/Contents/MacOS/Shark --dependency-file /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/Shark_dependency_info.dat --stringsdata-file /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/Shark.SwiftFileList --metadata-file-list /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Shark.DependencyMetadataFileList --static-metadata-file-list /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Shark.DependencyStaticMetadataFileList --swift-const-vals-list /Users/caishilin/Desktop/personal/Shark/build/Build/Intermediates.noindex/Shark.build/Debug/Shark.build/Objects-normal/arm64/Shark.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-07 20:22:04.556 appintentsmetadataprocessor[25501:117234641] Starting appintentsmetadataprocessor export
+2026-12-07 20:22:04.558 appintentsmetadataprocessor[25501:117234641] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+** BUILD SUCCEEDED ** [8.122 sec]
+

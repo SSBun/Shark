@@ -13,11 +13,11 @@
 - **多 Workspace 管理** - 在一个侧边栏中管理多个工作区。
 - **Pin Workspaces** - 将常用 workspace 固定在顶部。
 - **Rename Workspaces** - 重命名 workspace，并同步更新工作区目录和 metadata。
-- **Workspace Health Check** - 检查 metadata、缺失文件夹、断开的 symlink 和 Codex hooks 状态，并支持重建 symlinks。
+- **Workspace Health Check** - 检查 metadata、缺失文件夹和断开的 symlink，并支持重建 symlinks。
 
 ### Projects
 - **直接添加项目** - 将磁盘上的已有目录加入 Projects 分组，无需创建虚拟工作区。
-- **项目会话** - 选择项目即可查看该目录下的 Codex 会话；打开项目条目会在 Finder 中显示目录。
+- **项目目录** - 选择项目可查看目录路径，并在 Finder 或终端中打开。
 - **非破坏性管理** - 重命名只改变显示名称，移除只删除列表引用，不移动或删除项目目录。
 
 ### Folder 管理
@@ -27,19 +27,6 @@
 - **Visual Folder List** - 查看 workspace 中的 folders，并显示 branch、最新 tag、working tree 和 upstream 状态。
 - **Workspace Git Overview** - 在原生表格中集中检查所有 repository 的版本、未提交改动和远端同步状态。
 - **Automatic Saving** - folder 变更会自动保存到 `.shark-workspace.json`。
-
-### Codex Sessions
-- **Workspace Sessions** - 在当前 workspace 下方展示相关 Codex sessions。
-- **Activity Groups** - 按 Last 8 Hours、Last 2 Days、Last Week、Older 分组 active sessions。
-- **Archived Sessions** - archived sessions 默认折叠，避免干扰当前工作。
-- **Session Actions** - 支持恢复到终端、归档与取消归档、删除、复制 session ID、复制 jsonl 路径。
-- **归档清理** - 通过已归档分组的垃圾桶按钮，经确认后删除当前列表中的已归档会话。
-- **子代理筛选** - 默认隐藏子代理会话，可在 Settings > Terminal 中切换。
-- **摘要与刷新** - 列表显示会话消息摘要，悬浮查看来源、模型与目录；应用重新激活时自动刷新。
-- **Running Indicator** - 显示 session 是否正在终端中运行。
-- **iTerm Jump** - 安装 Codex hooks 后，可跳转到正在运行的 iTerm2 session。
-- **Display Name** - 可为 session 设置 Shark 内部显示名，保存到当前 workspace metadata。
-- **Session Preview** - 右键 session 选择 Preview，可预览首条用户消息和最近对话，再决定是否恢复或跳转。
 
 ### 快捷操作
 - **Double-Click to Open** - 双击即可在终端打开虚拟工作区目录。
@@ -55,7 +42,7 @@
 - **Settings Folder** - 配置 Shark workspace 和 app settings 的保存目录。
 - **Components Search Paths** - 配置多个组件搜索目录。
 - **Terminal App** - 选择默认终端应用。
-- **Codex Hooks** - 一键注入 Codex hooks，用于稳定识别正在运行的 terminal session。
+- **原生分组表单** - 使用系统 Section 分组展示保存目录、组件搜索路径、文件夹授权、终端偏好和更新信息。
 - **Venomfiles Support** - 检查带 Venomfiles 的组件依赖状态。
 
 ### 应用更新（开发中）
@@ -77,13 +64,11 @@ Shark 同时支持 virtual workspace 和直接引用的 Project。virtual folder
 
 ### 清晰的 macOS 界面
 - 左侧是 workspace 列表。
-- 右侧上方是 folders。
-- 右侧下方是 Codex sessions。
+- 右侧展示 workspace 的 folders 或所选项目的目录信息。
 - 使用原生 macOS 控件、菜单和窗口行为。
 
 ### 本地优先
 - workspace metadata 保存在 `.shark-workspace.json`。
-- session display name 保存在当前 workspace metadata。
 - 所有数据都保存在本机。
 - 不采集数据，不做云同步。
 
@@ -101,10 +86,10 @@ curl -sL https://github.com/SSBun/Shark/raw/main/install_latest.sh | bash
 2. 自动打开 DMG。
 
 然后：
-1. 将 SharkSpace.app 拖到 Applications 文件夹。
+1. 将 Shark.app 拖到 Applications 文件夹。
 2. 如果 macOS 显示 "Shark is damaged"，运行：
    ```bash
-   xattr -rd com.apple.quarantine /Applications/SharkSpace.app
+   xattr -rd com.apple.quarantine /Applications/Shark.app
    ```
 
 也可以克隆仓库后本地运行：
@@ -116,12 +101,12 @@ cd Shark
 ```
 
 ### 手动安装
-1. 从 [Releases](https://github.com/SSBun/Shark/releases) 下载最新 `SharkSpace-x.x.x.dmg`。
+1. 从 [Releases](https://github.com/SSBun/Shark/releases) 下载最新 DMG（后续构建使用 `Shark-x.x.x.dmg`，历史版本可能使用 `SharkSpace-x.x.x.dmg`）。
 2. 打开 DMG。
 3. 将 Shark 拖到 Applications 文件夹。
 4. 如果 macOS 显示 "Shark is damaged"，运行：
    ```bash
-   xattr -rd com.apple.quarantine /Applications/SharkSpace.app
+   xattr -rd com.apple.quarantine /Applications/Shark.app
    ```
 
 ### 系统要求
@@ -135,14 +120,12 @@ cd Shark
 3. **创建 Workspace** - 点击 **+** 创建新的 virtual workspace。
 4. **添加 Folders** - 选择 workspace 后点击 Add Folder、Select Components，或直接拖拽 folders 到列表区域。
 5. **打开 Workspace** - 双击 workspace，或使用右键菜单打开 virtual folder。
-6. **可选：安装 Codex Hooks** - 打开 Settings > Terminal，安装 Codex hooks 后可稳定跳转到运行中的 iTerm2 session。
 
 ## 使用提示
 
 - 双击 workspace 可快速打开 virtual folder。
 - 直接拖拽 folders 到列表即可加入 workspace。
 - 右键 workspace 可重命名、pin、显示 Finder、检查健康状态或移除。
-- 右键 Codex session 可恢复、归档、删除、设置显示名或复制 session 信息。
 - workspace 会在 folders 变化时自动保存。
 - 新 workspace 默认创建在 Shark 的 settings folder 中。
 
@@ -153,7 +136,6 @@ cd Shark
 - Virtual folder workspace 使用 symlink 组织组件目录。
 - Workspace metadata 保存在 `.shark-workspace.json`。
 - App preferences 保存在 UserDefaults。
-- Codex session 信息来自本机 Codex files 和 sqlite databases。
 - 需要文件系统权限来读写 workspace 文件。
 
 ## License

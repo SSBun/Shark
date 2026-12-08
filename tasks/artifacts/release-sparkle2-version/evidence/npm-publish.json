@@ -1,0 +1,29 @@
+{
+  "id": "@ssbun/sharkspace@1.15.0",
+  "name": "@ssbun/sharkspace",
+  "version": "1.15.0",
+  "size": 4769,
+  "unpackedSize": 9578,
+  "shasum": "cd3ba4473c4c0d126000b4897d6ba764f0626e22",
+  "integrity": "sha512-U5vVohfPsEcD0LUwy00qy2aAK3pADJlm9AIaZvh9a4sL1XtsjkfCikvm1qh7lUQWsQ1sv4y4EOnbXb/0HBkEuA==",
+  "filename": "ssbun-sharkspace-1.15.0.tgz",
+  "files": [
+    {
+      "path": "README.md",
+      "size": 8009,
+      "mode": 420
+    },
+    {
+      "path": "install.js",
+      "size": 1086,
+      "mode": 493
+    },
+    {
+      "path": "package.json",
+      "size": 483,
+      "mode": 420
+    }
+  ],
+  "entryCount": 3,
+  "bundled": []
+}

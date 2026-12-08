@@ -10,9 +10,6 @@ import Foundation
 class SettingsManager {
     static let shared = SettingsManager()
 
-    /// Posted when a setting changes which Codex session visibility (e.g. subagent filter).
-    static let codexSessionFilterChangedNotification = Notification.Name("codexSessionFilterChanged")
-
     private let settingsFolderPathKey = "settingsFolderPath"
     private let settingsFolderBookmarkKey = "settingsFolderBookmark"
     private let componentsSearchPathsKey = "componentsSearchPaths"
@@ -22,9 +19,6 @@ class SettingsManager {
     private let legacyComponentsSearchPathBookmarkKey = "componentsSearchPathBookmark"
     private let authorizedFoldersKey = "authorizedFolders"
     private let defaultTerminalAppKey = "defaultTerminalApp"
-    private let codexResumeInITermSplitsKey = "codexResumeInITermSplits"
-    private let codexResumeSplitLayoutKey = "codexResumeSplitLayout"
-    private let hideSubagentSessionsKey = "hideSubagentSessions"
 
     private init() {
         migrateLegacySearchPath()
@@ -247,43 +241,6 @@ class SettingsManager {
         }
         set {
             UserDefaults.standard.set(newValue.rawValue, forKey: defaultTerminalAppKey)
-        }
-    }
-
-    var codexResumeInITermSplits: Bool {
-        get {
-            guard UserDefaults.standard.object(forKey: codexResumeInITermSplitsKey) != nil else {
-                return true
-            }
-            return UserDefaults.standard.bool(forKey: codexResumeInITermSplitsKey)
-        }
-        set {
-            UserDefaults.standard.set(newValue, forKey: codexResumeInITermSplitsKey)
-        }
-    }
-
-    var hideSubagentSessions: Bool {
-        get {
-            guard UserDefaults.standard.object(forKey: hideSubagentSessionsKey) != nil else {
-                return true
-            }
-            return UserDefaults.standard.bool(forKey: hideSubagentSessionsKey)
-        }
-        set {
-            UserDefaults.standard.set(newValue, forKey: hideSubagentSessionsKey)
-        }
-    }
-
-    var codexResumeSplitLayout: CodexResumeSplitLayout {
-        get {
-            if let savedValue = UserDefaults.standard.string(forKey: codexResumeSplitLayoutKey),
-               let layout = CodexResumeSplitLayout(rawValue: savedValue) {
-                return layout
-            }
-            return .automaticGrid
-        }
-        set {
-            UserDefaults.standard.set(newValue.rawValue, forKey: codexResumeSplitLayoutKey)
         }
     }
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env tsx
-// scripts/build-tool.ts — SharkSpace build, package & publish tool.
+// scripts/build-tool.ts — Shark build, package & publish tool.
 //
 // Commands:
 //   create-dmg [version]   Build app and package as DMG
@@ -76,7 +76,7 @@ async function createDMG(
     .replace(/[-:]/g, '')
     .replace(/\.\d{3}Z$/, 'Z')
   const releaseOutputDir = releaseVersion
-    ? join(outputDir, `SharkSpace-${releaseVersion}_${timestamp}`)
+    ? join(outputDir, `Shark-${releaseVersion}_${timestamp}`)
     : outputDir
 
   // ---- 1. Build ----
@@ -120,7 +120,7 @@ async function createDMG(
   }
 
   // ---- 2. Locate .app ----
-  const appPath = join(derivedData, 'Build/Products/Release/SharkSpace.app')
+  const appPath = join(derivedData, 'Build/Products/Release/Shark.app')
   if (!existsSync(appPath)) {
     p.cancel(
       `No Release app found at ${appPath}.\n` +
@@ -156,7 +156,7 @@ async function createDMG(
   }
 
   // ---- 3. Stage files ----
-  const tmpDir = join(tmpdir(), `sharkspace-dmg-${randomUUID()}`)
+  const tmpDir = join(tmpdir(), `shark-dmg-${randomUUID()}`)
   const cleanup = () => rmSync(tmpDir, { recursive: true, force: true })
   process.once('exit', cleanup)
   mkdirSync(tmpDir, { recursive: true })
@@ -166,9 +166,9 @@ async function createDMG(
   })
 
   writeFileSync(join(tmpDir, 'INSTALL.md'), [
-    '# SharkSpace 安装说明',
+    '# Shark 安装说明',
     '',
-    '1. 将 SharkSpace.app 拖入“应用程序”，然后从该目录打开。',
+    '1. 将 Shark.app 拖入“应用程序”，然后从该目录打开。',
     '2. 此发布未经过 Apple 公证；无证书构建也没有 Developer ID 身份。',
     '3. 如系统阻止打开，请先核实来源及发布校验和；确认信任后，可按 macOS“系统设置 → 隐私与安全性”的单应用“仍要打开”流程操作。受管理设备可能禁止此操作。',
     '',
@@ -179,8 +179,8 @@ async function createDMG(
   // ---- 4. Create DMG ----
   mkdirSync(releaseOutputDir, { recursive: true })
   const dmgName = releaseVersion
-    ? `SharkSpace-${releaseVersion}.dmg`
-    : 'SharkSpace.dmg'
+    ? `Shark-${releaseVersion}.dmg`
+    : 'Shark.dmg'
   const dmgPath = join(releaseOutputDir, dmgName)
 
   if (existsSync(dmgPath)) rmSync(dmgPath)
@@ -196,7 +196,7 @@ async function createDMG(
     try {
       exec(
         `create-dmg` +
-        ` --volname "SharkSpace"` +
+        ` --volname "Shark"` +
         ` --window-pos 200 120` +
         ` --window-size 600 400` +
         ` --icon-size 100` +
@@ -218,7 +218,7 @@ async function createDMG(
     capture(`ln -s /Applications "${join(tmpDir, 'Applications')}"`)
     exec(
       `hdiutil create` +
-      ` -volname "SharkSpace"` +
+      ` -volname "Shark"` +
       ` -srcfolder "${tmpDir}"` +
       ` -ov` +
       ` -format UDZO` +
@@ -256,19 +256,19 @@ async function createDMG(
 
 const program = new Command()
   .name('build-tool')
-  .description('SharkSpace build, package & publish tool')
+  .description('Shark build, package & publish tool')
 
 // ---- create-dmg ----------------------------------------------------------
 program
   .command('create-dmg')
-  .description('Build SharkSpace and package it as a DMG')
+  .description('Build Shark and package it as a DMG')
   .argument('[version]', 'release version (default: pkg.version, no suffix if omitted)')
   .option('--no-build', 'skip xcodebuild')
   .option('-s, --scheme <name>', 'Xcode scheme', 'Shark')
   .option('-o, --output <dir>', 'output directory', 'dist')
   .option('--derived-data <path>', 'DerivedData path', 'build')
   .action(async (version, opts) => {
-    p.intro('📦  SharkSpace DMG Builder')
+    p.intro('📦  Shark DMG Builder')
     const dmgPath = await createDMG(version, {
       scheme: opts.scheme,
       build: opts.build,
@@ -292,7 +292,7 @@ program
   .option('--dry-run', 'dry-run everything (no actual publish)')
   .option('--otp <code>', 'npm OTP code for publishing')
   .action(async (version, opts) => {
-    p.intro('🚀  SharkSpace Publish')
+    p.intro('🚀  Shark Publish')
 
     // ---- Verify package version ----
     const pkgPath = join(projectRoot, 'package.json')

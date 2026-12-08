@@ -1,0 +1,530 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "remove-codex-modernize-settings",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "b444cc3f955ced1bb2762911b63c023863ba17d9db56378c952679bf0905894b",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "5489a7a9b10623cd088695bb8bdbe3f0cb2a2487"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "5489a7a9b10623cd088695bb8bdbe3f0cb2a2487",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Shark.xcodeproj/project.pbxproj",
+      "sha256": "a4c99a7fb151a189643b34fd2b95f83dbb76f8d857086523b2b5e1aa421754eb",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "ced4b585579807ea8eafa2e78e146caff39ecae3"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "ced4b585579807ea8eafa2e78e146caff39ecae3",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Shark/ContentView.swift",
+      "sha256": "d4bf423188e16c2b11cec797da91adf9256a411239df1fe1714caacf43766798",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "8a34c9408fd98846f62b6db6358962c8d50f4883"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "8a34c9408fd98846f62b6db6358962c8d50f4883",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Shark/Models/CodexSession.swift",
+      "sha256": null,
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "0f99436669ae8c54b6bbc79b0c884c383b43479e"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "0f99436669ae8c54b6bbc79b0c884c383b43479e",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Shark/Models/CodexSessionPreview.swift",
+      "sha256": null,
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "1b21396f1003cb3aeb7958fb2ddfd2cbf5dba67d"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "1b21396f1003cb3aeb7958fb2ddfd2cbf5dba67d",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Shark/Models/CodexSessionRuntimeState.swift",
+      "sha256": null,
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "1a8f845bb6c0229dce9fefc8e4bd52b635f69316"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "1a8f845bb6c0229dce9fefc8e4bd52b635f69316",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Shark/Models/VirtualWorkspaceFile.swift",
+      "sha256": "1820537b3c5077b6ce552d70f837ed22df6a39214b8d547ad2198fe00c074310",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "f6a072a1a1afa5e8fceef4fab1ff2c92f8c4b87d"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "f6a072a1a1afa5e8fceef4fab1ff2c92f8c4b87d",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Shark/SharkApp.swift",
+      "sha256": "31196656cc7e13684a6b5ea680f16cdc2fbe22a217b1886d4ca8185ba0659bf0",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "e8a834b7f4a29faf84c7f44c6a8c03a5bac3c7b6"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "e8a834b7f4a29faf84c7f44c6a8c03a5bac3c7b6",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Shark/Utilities/CodexHookInstaller.swift",
+      "sha256": null,
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "b101a314ad1732423fd6b9ef3df477ccfcbfae5b"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "b101a314ad1732423fd6b9ef3df477ccfcbfae5b",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Shark/Utilities/CodexSessionManager.swift",
+      "sha256": null,
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "0393b94472f0c21c008098c9f6ca158fd30a35d9"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "0393b94472f0c21c008098c9f6ca158fd30a35d9",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Shark/Utilities/CodexSessionPreviewLoader.swift",
+      "sha256": null,
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "aa691b5a6d383f67df0dd1a6d3b2bb468d69b60b"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "aa691b5a6d383f67df0dd1a6d3b2bb468d69b60b",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Shark/Utilities/CodexSessionRuntimeDetector.swift",
+      "sha256": null,
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "4f8e30616eba379ef22de914371d28f571bf2058"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "4f8e30616eba379ef22de914371d28f571bf2058",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Shark/Utilities/SettingsManager.swift",
+      "sha256": "a31298f03ae776e22488fc8efcfe9574a09e32aed31b55a8337ba8b583aa9a41",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "57387053722656b3d9ef97e1640ff3414e9404c5"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "57387053722656b3d9ef97e1640ff3414e9404c5",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Shark/Utilities/TerminalOpener.swift",
+      "sha256": "4c8110ecbdfe58891c39fbe32de45120fba90f7ed912e9c71981e611ed651b91",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "ef1f0e5d7bb4e4313f902443a86d769476bc9d0a"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "ef1f0e5d7bb4e4313f902443a86d769476bc9d0a",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Shark/Views/CodexSessionListView.swift",
+      "sha256": null,
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "97ea9014863d2fdabf025888eb670a7c02a45373"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "97ea9014863d2fdabf025888eb670a7c02a45373",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Shark/Views/CodexSessionPreviewContentView.swift",
+      "sha256": null,
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "760c9cd05f36710edf991922d9457a69caf8189e"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "760c9cd05f36710edf991922d9457a69caf8189e",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Shark/Views/CodexSessionPreviewMessageView.swift",
+      "sha256": null,
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "aa2ae846beb36d360f113153227bc57f910ca063"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "aa2ae846beb36d360f113153227bc57f910ca063",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Shark/Views/CodexSessionPreviewStore.swift",
+      "sha256": null,
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "be5ff97e11708a6a4a767113d42a24940d54f3d3"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "be5ff97e11708a6a4a767113d42a24940d54f3d3",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Shark/Views/CodexSessionPreviewView.swift",
+      "sha256": null,
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "3b13980fc5383191bfa2f6691437be0b7a23c255"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "3b13980fc5383191bfa2f6691437be0b7a23c255",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Shark/Views/MainWorkspaceView.swift",
+      "sha256": "5ad53c15eb1b9c02d0d325f6daed3895bb845315c118d0cb7939dd32d563aa7d",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "9e70ec2a43d6bf07cc49cb3769dfa85227d187f0"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "9e70ec2a43d6bf07cc49cb3769dfa85227d187f0",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Shark/Views/SettingsView.swift",
+      "sha256": "c48e3a8f87c55890d5814bbadab1cd2c4aedcbeb080c3934456523e5d39f9a0f",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "7a3b1287aa4e9ea3ded0085986f51a97d277a23f"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "7a3b1287aa4e9ea3ded0085986f51a97d277a23f",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Shark/Views/WorkspaceListView.swift",
+      "sha256": "6675bf7c76d73b503d160fb3f44212cb9f25f1bdfba16f26edf7e8e932f64ed4",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "01c6e18d59f3b71599e4e88e1eed3c875b6c12b8"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "01c6e18d59f3b71599e4e88e1eed3c875b6c12b8",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Shark/Views/WorkspaceStore.swift",
+      "sha256": "a8026c42e96825c3d804757108d224508a818da934e4d611634b913bd514b6db",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "d7d5058f994a58bb7e62630c528ae576297dc01d"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "d7d5058f994a58bb7e62630c528ae576297dc01d",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "scripts/CodexSessionPreviewLoaderCheck.swift",
+      "sha256": null,
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "34d4918ee7b7acf1a1f505e418b5f2065c87226c"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "34d4918ee7b7acf1a1f505e418b5f2065c87226c",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "scripts/CodexSessionRefreshCheck.swift",
+      "sha256": null,
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "95e97932d606509eac48ee32fd7379e9a6126914"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "95e97932d606509eac48ee32fd7379e9a6126914",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "scripts/verify-codex-session-preview.sh",
+      "sha256": null,
+      "git": {
+        "head": {
+          "mode": "100755",
+          "object": "f72dcff664cfb12b378159b1941d09f9b301ab70"
+        },
+        "index": [
+          {
+            "mode": "100755",
+            "object": "f72dcff664cfb12b378159b1941d09f9b301ab70",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "scripts/verify-codex-session-refresh.sh",
+      "sha256": null,
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "2beaf695b1845698799bcfd3d44bc1959204b256"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "2beaf695b1845698799bcfd3d44bc1959204b256",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "scripts/verify-codex-sessions-ui.sh",
+      "sha256": null,
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "2978341d92e2bfb7162beace23f8b5552c87f6af"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "2978341d92e2bfb7162beace23f8b5552c87f6af",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tasks/artifacts/remove-codex-modernize-settings/evidence/debug-build.log",
+      "sha256": "f4d79e7b7185498c80a7e0ace74e981e4d96eaf86b9e82a031974d83d8a07f24",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/remove-codex-modernize-settings/evidence/shark-main-updated.png",
+      "sha256": "083bbce690e3972e7e9491fa7218a41c28978a5bee170f400a78a941e3a5ed46",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/remove-codex-modernize-settings/evidence/shark-settings-about.png",
+      "sha256": "e97b9d9219d72278bc343b7c039b4fa7e1fb1ec7dfcaab76d4d6153a6c9250b8",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/remove-codex-modernize-settings/evidence/shark-settings-folders.png",
+      "sha256": "a5d9477d6b06fb6b23b2338b978820d13aa0692a4aa4de4bc29b8fa1d3621275",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/remove-codex-modernize-settings/evidence/shark-settings-general.png",
+      "sha256": "e99134f86376558c21a812570f24a0cc02ad674848d8a23896738a28b165a838",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/remove-codex-modernize-settings/evidence/shark-settings-terminal.png",
+      "sha256": "a860de06b9008432c243a0f69e24285300c8ee2b398babd315a3d1e28184b4b0",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

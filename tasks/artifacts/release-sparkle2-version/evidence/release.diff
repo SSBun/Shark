@@ -1,0 +1,678 @@
+diff --git a/.gitignore b/.gitignore
+index eac5eda..ebb937b 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -9,6 +9,11 @@ xcuserdata/
+ *.xcodeproj/*
+ !*.xcodeproj/project.pbxproj
+ !*.xcodeproj/xcshareddata/
++!*.xcodeproj/project.xcworkspace/
++*.xcodeproj/project.xcworkspace/*
++!*.xcodeproj/project.xcworkspace/xcshareddata/
++!*.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/
++!*.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
+ !*.xcworkspace/contents.xcworkspacedata
+ /*.gcno
+ **/xcshareddata/WorkspaceSettings.xcsettings
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index b13544c..e7020cb 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -4,6 +4,17 @@
+ 
+ ## [Unreleased]
+ 
++## [1.15.0] - 2026-10-28
++
++### Added
++- 接入 Sparkle 2 标准更新器，应用菜单与设置共用检查入口，更新下载、验签、安装与重启交给框架处理。
++- 增加已发布 DMG 的 EdDSA appcast 准备命令，校验公开归档字节、公钥、版本/build、长度和签名后仅生成暂存 feed。
++
++### Changed
++- Sparkle framework 打包保留相对 symlink，并在复制前后校验代码签名完整性。
++- 无证书发布使用 ad-hoc 代码签名及 EdDSA 更新包签名，仅对此构建豁免 Library Validation，保留 Hardened Runtime 其余保护；此包没有 Developer ID 身份，也未经 Apple 公证。
++- 1.14.0 不含 Sparkle，首次需要手动安装新版本；首次安装可能被 Gatekeeper 阻止。真实双版本升级尚未验收，不能把构建或归档验签通过当作端到端升级成功。
++
+ ## [1.14.0] - 2026-10-27
+ 
+ ### Added
+diff --git a/README.md b/README.md
+index 122af57..5489a7a 100644
+--- a/README.md
++++ b/README.md
+@@ -58,6 +58,12 @@
+ - **Codex Hooks** - 一键注入 Codex hooks，用于稳定识别正在运行的 terminal session。
+ - **Venomfiles Support** - 检查带 Venomfiles 的组件依赖状态。
+ 
++### 应用更新（开发中）
++- Sparkle 2 标准更新器提供应用菜单和 Settings > About 检查入口。
++- 使用 HTTPS appcast 和 EdDSA 更新包签名，不再通过自定义版本比较跳转下载页。
++- 1.15.0 开始包含 Sparkle；1.14.0 不包含此功能，首次需要手动安装。无证书发布采用 ad-hoc 代码签名与 EdDSA 更新包签名，未经 Apple 公证，首次打开可能需要在 macOS 隐私与安全性设置中手动确认；不保证受管理设备允许安装。
++- 无证书构建仅豁免应用的 Library Validation，保留 Hardened Runtime 其余保护；不关闭系统 Gatekeeper。公开 feed 与真实双版本升级须单独核验，详见 [Sparkle 更新说明](docs/sparkle-updates.md)。
++
+ ### Venomfiles 管理
+ - **Check Dependencies** - 扫描并验证 Venomfiles 项目的依赖。
+ - **Jump to Repository** - 直接打开依赖仓库。
+diff --git a/Shark.xcodeproj/project.pbxproj b/Shark.xcodeproj/project.pbxproj
+index b319969..ced4b58 100644
+--- a/Shark.xcodeproj/project.pbxproj
++++ b/Shark.xcodeproj/project.pbxproj
+@@ -6,13 +6,30 @@
+ 	objectVersion = 77;
+ 	objects = {
+ 
++/* Begin PBXBuildFile section */
++		F00000000000000000000001 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = F00000000000000000000003 /* Sparkle */; };
++/* End PBXBuildFile section */
++
+ /* Begin PBXFileReference section */
+ 		C4796DE02EC4265200E6093E /* Shark.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; name = Shark.app; path = SharkSpace.app; sourceTree = BUILT_PRODUCTS_DIR; };
+ /* End PBXFileReference section */
+ 
++/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
++		F00000000000000000000004 /* Exceptions for "Shark" folder in "Shark" target */ = {
++			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
++			membershipExceptions = (
++				Info.plist,
++			);
++			target = C4796DDF2EC4265200E6093E /* Shark */;
++		};
++/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
++
+ /* Begin PBXFileSystemSynchronizedRootGroup section */
+ 		C4796DE22EC4265200E6093E /* Shark */ = {
+ 			isa = PBXFileSystemSynchronizedRootGroup;
++			exceptions = (
++				F00000000000000000000004 /* Exceptions for "Shark" folder in "Shark" target */,
++			);
+ 			path = Shark;
+ 			sourceTree = "<group>";
+ 		};
+@@ -23,6 +40,7 @@
+ 			isa = PBXFrameworksBuildPhase;
+ 			buildActionMask = 2147483647;
+ 			files = (
++				F00000000000000000000001 /* Sparkle in Frameworks */,
+ 			);
+ 			runOnlyForDeploymentPostprocessing = 0;
+ 		};
+@@ -65,6 +83,7 @@
+ 			);
+ 			name = Shark;
+ 			packageProductDependencies = (
++				F00000000000000000000003 /* Sparkle */,
+ 			);
+ 			productName = Shark;
+ 			productReference = C4796DE02EC4265200E6093E /* Shark.app */;
+@@ -94,6 +113,9 @@
+ 			);
+ 			mainGroup = C4796DD72EC4265200E6093E;
+ 			minimizedProjectReferenceProxies = 1;
++			packageReferences = (
++				F00000000000000000000002 /* XCRemoteSwiftPackageReference "Sparkle" */,
++			);
+ 			preferredProjectObjectVersion = 77;
+ 			productRefGroup = C4796DE12EC4265200E6093E /* Products */;
+ 			projectDirPath = "";
+@@ -251,7 +273,7 @@
+ 				CODE_SIGN_ENTITLEMENTS = Shark/Shark.entitlements;
+ 				CODE_SIGN_STYLE = Automatic;
+ 				COMBINE_HIDPI_IMAGES = YES;
+-				CURRENT_PROJECT_VERSION = 16;
++				CURRENT_PROJECT_VERSION = 17;
+ 				DEVELOPMENT_ASSET_PATHS = "\"Shark/Preview Content\"";
+ 				DEVELOPMENT_TEAM = 2795FFTPWT;
+ 				ENABLE_HARDENED_RUNTIME = YES;
+@@ -264,11 +286,12 @@
+ 					"$(inherited)",
+ 					"@executable_path/../Frameworks",
+ 				);
+-				MARKETING_VERSION = 1.14.0;
++				MARKETING_VERSION = 1.15.0;
+ 				PRODUCT_BUNDLE_IDENTIFIER = com.csl.cool.Shark;
+ 				PRODUCT_NAME = SharkSpace;
+ 				SWIFT_EMIT_LOC_STRINGS = YES;
+ 				SWIFT_VERSION = 5.0;
++				INFOPLIST_FILE = Shark/Info.plist;
+ 			};
+ 			name = Debug;
+ 		};
+@@ -280,7 +303,7 @@
+ 				CODE_SIGN_ENTITLEMENTS = Shark/Shark.entitlements;
+ 				CODE_SIGN_STYLE = Automatic;
+ 				COMBINE_HIDPI_IMAGES = YES;
+-				CURRENT_PROJECT_VERSION = 16;
++				CURRENT_PROJECT_VERSION = 17;
+ 				DEVELOPMENT_ASSET_PATHS = "\"Shark/Preview Content\"";
+ 				DEVELOPMENT_TEAM = 2795FFTPWT;
+ 				ENABLE_HARDENED_RUNTIME = YES;
+@@ -293,11 +316,12 @@
+ 					"$(inherited)",
+ 					"@executable_path/../Frameworks",
+ 				);
+-				MARKETING_VERSION = 1.14.0;
++				MARKETING_VERSION = 1.15.0;
+ 				PRODUCT_BUNDLE_IDENTIFIER = com.csl.cool.Shark;
+ 				PRODUCT_NAME = SharkSpace;
+ 				SWIFT_EMIT_LOC_STRINGS = YES;
+ 				SWIFT_VERSION = 5.0;
++				INFOPLIST_FILE = Shark/Info.plist;
+ 			};
+ 			name = Release;
+ 		};
+@@ -323,6 +347,25 @@
+ 			defaultConfigurationName = Release;
+ 		};
+ /* End XCConfigurationList section */
++
++/* Begin XCRemoteSwiftPackageReference section */
++		F00000000000000000000002 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
++			isa = XCRemoteSwiftPackageReference;
++			repositoryURL = "https://github.com/sparkle-project/Sparkle";
++			requirement = {
++				kind = exactVersion;
++				version = 2.10.1;
++			};
++		};
++/* End XCRemoteSwiftPackageReference section */
++
++/* Begin XCSwiftPackageProductDependency section */
++		F00000000000000000000003 /* Sparkle */ = {
++			isa = XCSwiftPackageProductDependency;
++			package = F00000000000000000000002 /* XCRemoteSwiftPackageReference "Sparkle" */;
++			productName = Sparkle;
++		};
++/* End XCSwiftPackageProductDependency section */
+ 	};
+ 	rootObject = C4796DD82EC4265200E6093E /* Project object */;
+ }
+diff --git a/Shark/SharkApp.swift b/Shark/SharkApp.swift
+index 9b259a4..e8a834b 100644
+--- a/Shark/SharkApp.swift
++++ b/Shark/SharkApp.swift
+@@ -11,6 +11,8 @@ import AppKit
+ @main
+ struct SharkApp: App {
+     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
++    @StateObject private var updateManager = UpdateManager.shared
++
+     @State private var codexSessionPreviewStore = CodexSessionPreviewStore()
+     
+     var body: some Scene {
+@@ -22,6 +24,10 @@ struct SharkApp: App {
+         }
+         .handlesExternalEvents(matching: Set(arrayLiteral: "*"))
+         .commands {
++            CommandGroup(after: .appInfo) {
++                Button("Check for Updates…", action: updateManager.checkForUpdates)
++                    .disabled(!updateManager.canCheckForUpdates)
++            }
+             CommandGroup(replacing: .newItem) {
+                 // Remove "New Window" command
+             }
+@@ -135,12 +141,21 @@ class AppDelegate: NSObject, NSApplicationDelegate {
+                window.styleMask.contains(.titled) &&
+                !isSettingsWindow(window) &&
+                !isCodexSessionPreviewWindow(window) &&
++               !isSparkleWindow(window) &&
+                !isDialogWindow(window)
+     }
+ 
+     private func isCodexSessionPreviewWindow(_ window: NSWindow) -> Bool {
+         window.title == CodexSessionPreviewView.windowTitle
+     }
++
++    /// Keeps Sparkle's standard updater windows out of main-window tracking.
++    private func isSparkleWindow(_ window: NSWindow) -> Bool {
++        guard let controller = window.windowController else {
++            return false
++        }
++        return Bundle(for: type(of: controller)).bundleIdentifier == "org.sparkle-project.Sparkle"
++    }
+     
+     /// Check if a window is a settings window
+     private func isSettingsWindow(_ window: NSWindow) -> Bool {
+diff --git a/Shark/Utilities/UpdateManager.swift b/Shark/Utilities/UpdateManager.swift
+index eeae2e4..9139d1d 100644
+--- a/Shark/Utilities/UpdateManager.swift
++++ b/Shark/Utilities/UpdateManager.swift
+@@ -2,59 +2,29 @@
+ //  UpdateManager.swift
+ //  Shark
+ //
+-//  Created by caishilin on 2025/11/12.
+-//
+ 
++import Combine
+ import Foundation
+-import AppKit
+-
+-// MARK: - GitHub Release Model
+-
+-struct GitHubRelease: Codable {
+-    let tagName: String
+-    let name: String?
+-    let body: String?
+-    let htmlUrl: String
+-    let assets: [GitHubAsset]?
+-
+-    enum CodingKeys: String, CodingKey {
+-        case tagName = "tag_name"
+-        case name
+-        case body
+-        case htmlUrl = "html_url"
+-        case assets
+-    }
+-}
+-
+-struct GitHubAsset: Codable {
+-    let name: String
+-    let browserDownloadUrl: String
+-
+-    enum CodingKeys: String, CodingKey {
+-        case name
+-        case browserDownloadUrl = "browser_download_url"
+-    }
+-}
+-
+-// MARK: - Update Manager
++import Sparkle
+ 
+ @MainActor
+ final class UpdateManager: ObservableObject {
+     static let shared = UpdateManager()
+ 
+-    @Published var updateStatus: UpdateStatus = .idle
+-    @Published var latestRelease: GitHubRelease?
++    @Published private(set) var canCheckForUpdates = false
+ 
+-    enum UpdateStatus: Equatable {
+-        case idle
+-        case checking
+-        case updateAvailable(version: String)
+-        case upToDate
+-        case error(String)
+-    }
++    private let updaterController: SPUStandardUpdaterController
+ 
+-    private let repoOwner = "SSBun"
+-    private let repoName = "Shark"
++    private init() {
++        updaterController = SPUStandardUpdaterController(
++            startingUpdater: true,
++            updaterDelegate: nil,
++            userDriverDelegate: nil
++        )
++        updaterController.updater.publisher(for: \.canCheckForUpdates)
++            .receive(on: RunLoop.main)
++            .assign(to: &$canCheckForUpdates)
++    }
+ 
+     var currentVersion: String {
+         Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0.0"
+@@ -64,70 +34,8 @@ final class UpdateManager: ObservableObject {
+         Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "1"
+     }
+ 
+-    func checkForUpdates() async {
+-        updateStatus = .checking
+-
+-        do {
+-            let url = URL(string: "https://api.github.com/repos/\(repoOwner)/\(repoName)/releases/latest")!
+-            var request = URLRequest(url: url)
+-            request.setValue("Shark/\(currentVersion)", forHTTPHeaderField: "User-Agent")
+-            request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
+-            request.setValue("2022-11-28", forHTTPHeaderField: "X-GitHub-Api-Version")
+-
+-            let (data, response) = try await URLSession.shared.data(for: request)
+-
+-            guard let httpResponse = response as? HTTPURLResponse else {
+-                updateStatus = .error("Invalid response")
+-                return
+-            }
+-
+-            if httpResponse.statusCode == 404 {
+-                // No releases found or repo doesn't exist
+-                updateStatus = .upToDate
+-                return
+-            }
+-
+-            guard httpResponse.statusCode == 200 else {
+-                updateStatus = .error("HTTP \(httpResponse.statusCode)")
+-                return
+-            }
+-
+-            let release = try JSONDecoder().decode(GitHubRelease.self, from: data)
+-            latestRelease = release
+-
+-            let latestVersion = release.tagName
+-                .replacingOccurrences(of: "v", with: "")
+-                .replacingOccurrences(of: "V", with: "")
+-
+-            if isNewerVersion(latest: latestVersion, current: currentVersion) {
+-                updateStatus = .updateAvailable(version: latestVersion)
+-            } else {
+-                updateStatus = .upToDate
+-            }
+-        } catch {
+-            updateStatus = .error(error.localizedDescription)
+-        }
+-    }
+-
+-    private func isNewerVersion(latest: String, current: String) -> Bool {
+-        let latestComponents = latest.split(separator: ".").compactMap { Int($0) }
+-        let currentComponents = current.split(separator: ".").compactMap { Int($0) }
+-
+-        for i in 0..<max(latestComponents.count, currentComponents.count) {
+-            let latestPart = i < latestComponents.count ? latestComponents[i] : 0
+-            let currentPart = i < currentComponents.count ? currentComponents[i] : 0
+-
+-            if latestPart > currentPart {
+-                return true
+-            } else if latestPart < currentPart {
+-                return false
+-            }
+-        }
+-        return false
+-    }
+-
+-    func openReleasePage() {
+-        guard let release = latestRelease, let url = URL(string: release.htmlUrl) else { return }
+-        NSWorkspace.shared.open(url)
++    /// Starts a user-initiated check using Sparkle's standard update interface.
++    func checkForUpdates() {
++        updaterController.checkForUpdates(nil)
+     }
+ }
+diff --git a/Shark/Views/SettingsView.swift b/Shark/Views/SettingsView.swift
+index 947d689..7a3b128 100644
+--- a/Shark/Views/SettingsView.swift
++++ b/Shark/Views/SettingsView.swift
+@@ -367,17 +367,15 @@ struct SettingsView: View {
+                             Text("Current Version: \(updateManager.currentVersion) (\(updateManager.buildNumber))")
+                                 .font(.system(size: 11))
+                                 .foregroundStyle(.secondary)
+-                            updateStatusView
++                            Text("Updates are checked, downloaded, and installed securely by Sparkle.")
++                                .font(.system(size: 11))
++                                .foregroundStyle(.secondary)
+                         }
+                         Spacer()
+-                        Button("Check for Updates") {
+-                            Task {
+-                                await updateManager.checkForUpdates()
+-                            }
+-                        }
+-                        .buttonStyle(.bordered)
+-                        .controlSize(.small)
+-                        .disabled(updateManager.updateStatus == .checking)
++                        Button("Check for Updates", action: updateManager.checkForUpdates)
++                            .buttonStyle(.bordered)
++                            .controlSize(.small)
++                            .disabled(!updateManager.canCheckForUpdates)
+                     }
+                 }
+ 
+@@ -387,51 +385,6 @@ struct SettingsView: View {
+         }
+     }
+ 
+-    @ViewBuilder
+-    private var updateStatusView: some View {
+-        switch updateManager.updateStatus {
+-        case .idle:
+-            EmptyView()
+-        case .checking:
+-            HStack(spacing: 6) {
+-                ProgressView()
+-                    .scaleEffect(0.6)
+-                Text("Checking for updates...")
+-                    .font(.system(size: 11))
+-                    .foregroundStyle(.secondary)
+-            }
+-        case .updateAvailable(let version):
+-            HStack(spacing: 6) {
+-                Image(systemName: "arrow.down.circle.fill")
+-                    .foregroundStyle(.green)
+-                Text("Update available: v\(version)")
+-                    .font(.system(size: 11))
+-                    .foregroundStyle(.green)
+-                Button("Download") {
+-                    updateManager.openReleasePage()
+-                }
+-                .buttonStyle(.link)
+-                .font(.system(size: 11))
+-            }
+-        case .upToDate:
+-            HStack(spacing: 6) {
+-                Image(systemName: "checkmark.circle.fill")
+-                    .foregroundStyle(.blue)
+-                Text("You're up to date!")
+-                    .font(.system(size: 11))
+-                    .foregroundStyle(.secondary)
+-            }
+-        case .error(let message):
+-            HStack(spacing: 6) {
+-                Image(systemName: "exclamationmark.triangle.fill")
+-                    .foregroundStyle(.orange)
+-                Text("Error: \(message)")
+-                    .font(.system(size: 11))
+-                    .foregroundStyle(.orange)
+-            }
+-        }
+-    }
+-
+     private func requestGlobalFolderAccess() {
+         guard let url = FileDialogHelper.selectFolder(
+             title: "Grant Folder Access",
+diff --git a/package-lock.json b/package-lock.json
+index 2a21a1f..ecbb82c 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -1,12 +1,12 @@
+ {
+   "name": "@ssbun/sharkspace",
+-  "version": "1.14.0",
++  "version": "1.15.0",
+   "lockfileVersion": 3,
+   "requires": true,
+   "packages": {
+     "": {
+       "name": "@ssbun/sharkspace",
+-      "version": "1.14.0",
++      "version": "1.15.0",
+       "hasInstallScript": true,
+       "license": "MIT",
+       "bin": {
+diff --git a/package.json b/package.json
+index 07d612b..a6e7c72 100644
+--- a/package.json
++++ b/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "@ssbun/sharkspace",
+-  "version": "1.14.0",
++  "version": "1.15.0",
+   "description": "macOS desktop app for managing multiple IDE workspaces",
+   "bin": {
+     "shark": "install.js"
+diff --git a/scripts/build-tool.ts b/scripts/build-tool.ts
+index ebfba2c..3c2c654 100755
+--- a/scripts/build-tool.ts
++++ b/scripts/build-tool.ts
+@@ -4,6 +4,7 @@
+ // Commands:
+ //   create-dmg [version]   Build app and package as DMG
+ //   publish <version>      Verify version, create DMG, and publish to npm
++//   appcast <version> <dmg>  Stage a signed feed for an already-published DMG
+ //
+ // Options shared by both commands:
+ //   --no-build             Skip xcodebuild step
+@@ -19,9 +20,10 @@
+ 
+ import { Command } from 'commander'
+ import * as p from '@clack/prompts'
+-import { execSync } from 'child_process'
++import { execFileSync, execSync, spawnSync } from 'child_process'
++import { generateSparkleAppcast } from './sparkle-appcast'
+ import {
+-  cpSync, existsSync, mkdirSync, rmSync,
++  cpSync, existsSync, mkdirSync, mkdtempSync, rmSync,
+   writeFileSync, readFileSync,
+ } from 'fs'
+ import { tmpdir } from 'os'
+@@ -78,16 +80,22 @@ async function createDMG(
+     : outputDir
+ 
+   // ---- 1. Build ----
++  const noSign = process.env.NO_SIGN === '1'
+   if (opts.build) {
+-    const noSign = process.env.NO_SIGN === '1'
+-    const signingArguments = noSign
+-      ? ' CODE_SIGN_IDENTITY="-" CODE_SIGNING_REQUIRED=YES CODE_SIGNING_ALLOWED=YES CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO DEVELOPMENT_TEAM=""'
+-      : ''
+-    if (noSign) p.log.warn('Building with ad-hoc signing (NO_SIGN=1; no Developer ID or notarization)')
+-
++    const signingDirectory = noSign ? mkdtempSync(join(tmpdir(), 'shark-signing-')) : undefined
+     const spinner = p.spinner()
+     spinner.start(`Building «${opts.scheme}» (Release)…`)
+     try {
++      let signingArguments = ''
++      if (signingDirectory) {
++        const entitlements = join(signingDirectory, 'Shark.entitlements')
++        cpSync(join(projectRoot, 'Shark/Shark.entitlements'), entitlements)
++        execFileSync('/usr/libexec/PlistBuddy', [
++          '-c', 'Add :com.apple.security.cs.disable-library-validation bool true', entitlements,
++        ])
++        signingArguments = ` CODE_SIGN_IDENTITY="-" CODE_SIGNING_REQUIRED=YES CODE_SIGNING_ALLOWED=YES CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO DEVELOPMENT_TEAM="" ENABLE_HARDENED_RUNTIME=YES CODE_SIGN_ENTITLEMENTS="${entitlements}"`
++        p.log.warn('Ad-hoc release: Library Validation exception enabled; no Developer ID or notarization')
++      }
+       execSync(
+         `xcodebuild` +
+         ` -scheme "${opts.scheme}"` +
+@@ -103,8 +111,9 @@ async function createDMG(
+       const msg = (e.stderr?.toString()?.trim() || e.message || '')
+         .split('\n').slice(-5).join('\n')
+       spinner.stop('Build failed')
+-      p.cancel(`xcodebuild failed:\n${msg}`)
+-      process.exit(1)
++      throw new Error(`xcodebuild failed:\n${msg}`)
++    } finally {
++      if (signingDirectory) rmSync(signingDirectory, { recursive: true, force: true })
+     }
+   } else {
+     p.log.info('Skipping build (--no-build)')
+@@ -123,28 +132,47 @@ async function createDMG(
+   const appName = basename(appPath)
+   p.log.success(`Found: ${appPath}`)
+   exec(`codesign --verify --deep --strict "${appPath}"`)
++  if (existsSync(join(appPath, 'Contents/Frameworks/Sparkle.framework'))) {
++    const signing = spawnSync('/usr/bin/codesign', ['--display', '--verbose=2', appPath], {
++      encoding: 'utf-8',
++    })
++    if (signing.status !== 0) throw new Error('Cannot inspect the Sparkle app signature')
++    if (noSign) {
++      const entitlements = execFileSync('/usr/bin/codesign', [
++        '--display', '--entitlements', ':-', appPath,
++      ], { encoding: 'utf-8', stdio: ['ignore', 'pipe', 'pipe'] })
++      const signedEntitlements = JSON.parse(execFileSync('/usr/bin/plutil', [
++        '-convert', 'json', '-o', '-', '-',
++      ], { input: entitlements, encoding: 'utf-8' }))
++      if (!/^Signature=adhoc$/m.test(signing.stderr)
++        || !/flags=.*\bruntime\b/.test(signing.stderr)
++        || signedEntitlements['com.apple.security.cs.disable-library-validation'] !== true
++        || signedEntitlements['com.apple.security.get-task-allow'] === true) {
++        throw new Error('NO_SIGN=1 requires ad-hoc signing, Hardened Runtime, and the approved Library Validation exception')
++      }
++    } else if (!/^TeamIdentifier=[A-Z0-9]+$/m.test(signing.stderr)) {
++      throw new Error('A signed identity is required unless NO_SIGN=1 explicitly selects the EdDSA/ad-hoc release mode')
++    }
++  }
+ 
+   // ---- 3. Stage files ----
+   const tmpDir = join(tmpdir(), `sharkspace-dmg-${randomUUID()}`)
+   const cleanup = () => rmSync(tmpDir, { recursive: true, force: true })
+   process.once('exit', cleanup)
+   mkdirSync(tmpDir, { recursive: true })
+-  cpSync(appPath, join(tmpDir, appName), { recursive: true })
++  cpSync(appPath, join(tmpDir, appName), { recursive: true, verbatimSymlinks: true })
++  execFileSync('/usr/bin/codesign', ['--verify', '--deep', '--strict', join(tmpDir, appName)], {
++    stdio: 'inherit',
++  })
+ 
+   writeFileSync(join(tmpDir, 'INSTALL.md'), [
+-    '# SharkSpace Installation Guide',
++    '# SharkSpace 安装说明',
+     '',
+-    '## Quick Install',
+-    '1. Drag **SharkSpace.app** into the **Applications** folder.',
+-    '2. Open Terminal and run:',
+-    '   ```',
+-    '   xattr -cr /Applications/SharkSpace.app',
+-    '   ```',
+-    '3. Launch SharkSpace from Applications.',
++    '1. 将 SharkSpace.app 拖入“应用程序”，然后从该目录打开。',
++    '2. 此发布未经过 Apple 公证；无证书构建也没有 Developer ID 身份。',
++    '3. 如系统阻止打开，请先核实来源及发布校验和；确认信任后，可按 macOS“系统设置 → 隐私与安全性”的单应用“仍要打开”流程操作。受管理设备可能禁止此操作。',
+     '',
+-    '## Why `xattr`?',
+-    'macOS adds quarantine attributes to downloaded applications.',
+-    'The command above removes them so the app can launch.',
++    '不要关闭 Gatekeeper 或批量移除隔离属性。Sparkle EdDSA 验证后续更新归档，不代表 Apple 公证或首次安装信任。',
+     '',
+   ].join('\n'))
+ 
+@@ -302,4 +330,22 @@ program
+     p.outro(`Published @ssbun/sharkspace@${version}${dryRun ? ' (dry-run)' : ''}`)
+   })
+ 
++// ---- appcast -------------------------------------------------------------
++program
++  .command('appcast')
++  .description('Stage an EdDSA-signed appcast after verifying the public DMG bytes; does not publish')
++  .argument('<version>', 'published release version')
++  .argument('<dmg>', 'local copy of the final published DMG')
++  .option('--derived-data <path>', 'DerivedData containing the pinned Sparkle tools', 'build')
++  .action(async (version, dmg, opts) => {
++    p.intro('Sparkle appcast preparation')
++    try {
++      const feed = await generateSparkleAppcast(version, dmg, opts.derivedData)
++      p.outro(`Verified feed staged at ${feed}; publish it only after checking the release assets`)
++    } catch (error) {
++      p.cancel(error instanceof Error ? error.message : String(error))
++      process.exitCode = 1
++    }
++  })
++
+ program.parse(process.argv)
+diff --git a/tasks/context.md b/tasks/context.md
+index f14e805..b0d6ef3 100644
+--- a/tasks/context.md
++++ b/tasks/context.md
+@@ -67,5 +67,24 @@
+ ### Relationships
+ - GitHub `v*` tag 工作流通过 `npm ci --ignore-scripts` 安装构建依赖，调用现有 build-tool，以版本化 DMG 与 SHA256 创建 Release。不能在 asset 尚未存在时执行面向用户的 postinstall。
+ - npm 只包含安装脚本、README 与 package.json；`install.js` 用 package version 推导对应 GitHub tag 和 DMG URL。因此 registry 发布依赖同版本公开 DMG 已就绪。
+-- `NO_SIGN=1` 表示不使用证书，而不是留下半成品链接器签名：build-tool 请求 Xcode 完整 ad-hoc 签名，禁用自动注入基础 entitlement，并在打包前执行严格 codesign 验证。实际 signed entitlement 应与项目源文件一致。
+-- ad-hoc 完整性通过不等于 Developer ID 身份、Gatekeeper 信任或 Apple 公证；这些是独立分发能力边界。
++- `NO_SIGN=1` 由 `createDMG` 从原始entitlements生成临时副本，仅添加Library Validation例外，要求Xcode完整ad-hoc签名、Hardened Runtime且无启用的get-task-allow；打包检查实际签名和例外。默认身份签名构建不添加此例外。CI沿用该无证书模式，EdDSA验证更新归档但不提供Developer ID、公证或Gatekeeper信任；以`build-tool.ts`实际签名参数与产物为准。
++- DMG staging 使用 `verbatimSymlinks` 保留 framework 的相对 symlink，并在复制前后严格验证签名。只验证复制前的原始 App，不能证明归档内部的 framework 可移植。
++- ad-hoc 完整性通过或 Apple Development 本机验证通过，都不等于 Developer ID 身份、Gatekeeper 信任或 Apple 公证；这些是独立分发能力边界。
++
++## CTX-sparkle-updates — Sparkle 客户端与签名 feed 边界
++- Scope: 应用级更新器、菜单/设置入口、HTTPS feed、Keychain 签名和 appcast 准备。
++- Paths: `Shark/Utilities/UpdateManager.swift`, `Shark/SharkApp.swift`, `Shark/Views/SettingsView.swift`, `Shark/Info.plist`, `docs/appcast.xml`, `scripts/sparkle-appcast.ts`, `Shark.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved`
++- Keywords: Sparkle, SPUStandardUpdaterController, SUFeedURL, SUPublicEDKey, EdDSA, Keychain, appcast, 自动更新
++- Authority: `Shark/Utilities/UpdateManager.swift`, `Shark/SharkApp.swift`, `Shark/Info.plist`, `scripts/sparkle-appcast.ts`, `scripts/build-tool.ts`, `docs/sparkle-updates.md`
++- Recheck: Sparkle pin、Info配置、updater生命周期、签名账号、公钥或feed发布方式改变时重新检查。
++
++### Relationships
++- `UpdateManager.shared` 长期持有标准 updater；`SharkApp` 在应用启动时实例化它，应用菜单和About设置页共用它。按钮状态通过Sparkle的KVO属性观察，自动检查沿用Sparkle自己的授权/偏好/调度，没有另一套版本比较或下载器。
++- `Shark/Info.plist` 显式提供 `SUFeedURL` 和 `SUPublicEDKey`，与Xcode生成字段合并。框架依赖由SPM锁定；Info.plist被排除出同步文件夹的resource成员。
++- `AppDelegate` 通过window controller所属framework bundle排除Sparkle的标准更新窗口，避免它被当作Shark主内容窗口。
++- EdDSA私钥由官方工具通过登录Keychain账号 `com.csl.cool.Shark` 读取，应用仅携带公钥；公钥的权威来源是Info.plist。私钥轮换会改变既有更新信任边界，不是丢失私钥时可自动执行的恢复。
++- `build-tool appcast` 先将本地DMG与同版本GitHub公开HTTPS资产比对SHA256，再调用官方generate_appcast并验证输出版本、递增整数build、长度和EdDSA签名；仅生成dist中的暂存feed，不覆盖或发布docs/appcast.xml。
++
++### Decision and Verification Boundaries
++- 本地feed XML、框架嵌入、签名或构建通过，都不能证明公开HTTPS feed已部署，也不能代替从含Sparkle基线A到后续B的真实升级。公开状态应从SUFeedURL和资产URL当次核验。
++- Apple Development可用于本机验证；生产分发的证书、签名链、公证与安装权限是独立条件，标准更新器不能替代它们。

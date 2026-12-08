@@ -1,0 +1,13 @@
+Usage: build-tool appcast [options] <version> <dmg>
+
+Stage an EdDSA-signed appcast after verifying the public DMG bytes; does not
+publish
+
+Arguments:
+  version                published release version
+  dmg                    local copy of the final published DMG
+
+Options:
+  --derived-data <path>  DerivedData containing the pinned Sparkle tools
+                         (default: "build")
+  -h, --help             display help for command

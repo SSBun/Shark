@@ -13,14 +13,12 @@ struct SharkApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
     @StateObject private var updateManager = UpdateManager.shared
 
-    @State private var codexSessionPreviewStore = CodexSessionPreviewStore()
     
     var body: some Scene {
         WindowGroup {
             ContentView()
                 .authorizationPanel()
                 .environmentObject(AuthorizationManager.shared)
-                .environment(codexSessionPreviewStore)
         }
         .handlesExternalEvents(matching: Set(arrayLiteral: "*"))
         .commands {
@@ -38,13 +36,6 @@ struct SharkApp: App {
                 .authorizationPanel()
                 .environmentObject(AuthorizationManager.shared)
         }
-
-        Window(CodexSessionPreviewView.windowTitle, id: CodexSessionPreviewView.windowID) {
-            CodexSessionPreviewView()
-                .environment(codexSessionPreviewStore)
-        }
-        .defaultSize(width: 720, height: 560)
-        .windowResizability(.contentMinSize)
     }
 }
 
@@ -140,13 +131,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         return window.isVisible &&
                window.styleMask.contains(.titled) &&
                !isSettingsWindow(window) &&
-               !isCodexSessionPreviewWindow(window) &&
                !isSparkleWindow(window) &&
                !isDialogWindow(window)
-    }
-
-    private func isCodexSessionPreviewWindow(_ window: NSWindow) -> Bool {
-        window.title == CodexSessionPreviewView.windowTitle
     }
 
     /// Keeps Sparkle's standard updater windows out of main-window tracking.

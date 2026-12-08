@@ -11,7 +11,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		C4796DE02EC4265200E6093E /* Shark.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; name = Shark.app; path = SharkSpace.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C4796DE02EC4265200E6093E /* Shark.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; name = Shark.app; path = Shark.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -279,16 +279,16 @@
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = SharkSpace;
+				INFOPLIST_KEY_CFBundleDisplayName = Shark;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				INFOPLIST_KEY_NSAppleEventsUsageDescription = "Shark needs permission to jump to active Codex sessions in iTerm2.";
+				INFOPLIST_KEY_NSAppleEventsUsageDescription = "Shark needs permission to open folders in your terminal application.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 1.15.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.csl.cool.Shark;
-				PRODUCT_NAME = SharkSpace;
+				PRODUCT_NAME = Shark;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				INFOPLIST_FILE = Shark/Info.plist;
@@ -309,16 +309,16 @@
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = SharkSpace;
+				INFOPLIST_KEY_CFBundleDisplayName = Shark;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				INFOPLIST_KEY_NSAppleEventsUsageDescription = "Shark needs permission to jump to active Codex sessions in iTerm2.";
+				INFOPLIST_KEY_NSAppleEventsUsageDescription = "Shark needs permission to open folders in your terminal application.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 1.15.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.csl.cool.Shark;
-				PRODUCT_NAME = SharkSpace;
+				PRODUCT_NAME = Shark;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				INFOPLIST_FILE = Shark/Info.plist;

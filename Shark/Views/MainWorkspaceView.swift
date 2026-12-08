@@ -6,14 +6,11 @@
 //
 
 import SwiftUI
-import AppKit
 
 struct MainWorkspaceView: View {
     @State private var store = WorkspaceStore()
     @State private var showComponentSelector = false
     @EnvironmentObject var authManager: AuthorizationManager
-    @Environment(CodexSessionPreviewStore.self) private var sessionPreviewStore
-    @Environment(\.openWindow) private var openWindow
 
     var body: some View {
         @Bindable var store = store
@@ -23,8 +20,22 @@ struct MainWorkspaceView: View {
                 .environmentObject(authManager)
                 .frame(minWidth: 250, idealWidth: 300, maxWidth: 400)
 
-            VSplitView {
-                if store.selectedWorkspace?.kind != .project {
+            Group {
+                if let project = store.selectedWorkspace, project.kind == .project {
+                    ContentUnavailableView {
+                        Label(project.name, systemImage: "folder")
+                    } description: {
+                        Text(project.filePath)
+                            .textSelection(.enabled)
+                    } actions: {
+                        Button("Show in Finder") {
+                            store.showWorkspaceInFinder(project)
+                        }
+                        Button("Open in Terminal") {
+                            TerminalOpener.openFolder(project.filePath)
+                        }
+                    }
+                } else {
                     FolderListView(
                         folders: $store.folders,
                         onAddFolder: {
@@ -40,48 +51,9 @@ struct MainWorkspaceView: View {
                             Task { await store.handleDroppedFolders(droppedFolders) }
                         }
                     )
-                    .frame(minWidth: 250, idealWidth: 300, minHeight: 220)
                 }
-
-                CodexSessionListView(
-                    sessions: store.codexSessions,
-                    isLoading: store.isLoadingCodexSessions,
-                    canRename: store.selectedWorkspace?.kind == .workspace,
-                    onRefresh: {
-                        Task { await store.loadCodexSessions() }
-                    },
-                    onPreview: previewCodexSession,
-                    onShowInFinder: { sessions in
-                        store.showCodexSessionsInFinder(sessions)
-                    },
-                    onCopyPath: { sessions in
-                        store.copyCodexSessionPaths(sessions)
-                    },
-                    onResumeInTerminal: { sessions in
-                        store.resumeCodexSessionsInTerminal(sessions)
-                    },
-                    onJumpToITerm: { session in
-                        store.jumpToCodexSessionInITerm(session)
-                    },
-                    onCopySessionID: { sessions in
-                        store.copyCodexSessionIDs(sessions)
-                    },
-                    onRename: { session in
-                        Task { await store.renameCodexSessionDisplayName(session) }
-                    },
-                    onArchive: { sessions, archived in
-                        Task { await store.setCodexSessions(sessions, archived: archived) }
-                    },
-                    onDelete: { sessions in
-                        Task { await store.deleteCodexSessions(sessions) }
-                    },
-                    onCleanArchived: {
-                        Task { await store.deleteAllArchivedCodexSessions() }
-                    }
-                )
-                .frame(minWidth: 250, minHeight: 120, idealHeight: 180)
             }
-            .frame(minWidth: 250, idealWidth: 300)
+            .frame(minWidth: 250, idealWidth: 300, maxHeight: .infinity)
         }
         .frame(minWidth: 500, minHeight: 400)
         .sheet(isPresented: $showComponentSelector) {
@@ -97,32 +69,17 @@ struct MainWorkspaceView: View {
         }
         .onChange(of: store.folders) { _, _ in
             guard !store.isLoadingFolders else { return }
-            Task {
-                await store.saveFoldersToWorkspace(authManager: authManager)
-                await store.loadCodexSessions()
-            }
+            Task { await store.saveFoldersToWorkspace(authManager: authManager) }
         }
         .task {
             store.refreshWorkspaces()
             await store.loadFoldersForSelectedWorkspace(authManager: authManager)
         }
-        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
-            Task { await store.loadCodexSessions() }
-        }
-        .onReceive(NotificationCenter.default.publisher(for: SettingsManager.codexSessionFilterChangedNotification)) { _ in
-            Task { await store.loadCodexSessions() }
-        }
-    }
-
-    private func previewCodexSession(_ session: CodexSession) {
-        sessionPreviewStore.loadPreview(for: session)
-        openWindow(id: CodexSessionPreviewView.windowID)
     }
 }
 
 #Preview {
     MainWorkspaceView()
         .environmentObject(AuthorizationManager.shared)
-        .environment(CodexSessionPreviewStore())
         .frame(width: 800, height: 600)
 }

@@ -1,0 +1,472 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "rename-shark-redesign-icon",
+  "files": [
+    {
+      "path": ".github/workflows/build-and-release.yml",
+      "sha256": "fce8ef50df6221c9131e282534e72af174b045d090f82bf56704834d79a01b48",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "05bdada4e51c632f23d6e46e519cbd576ca8beb8"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "05bdada4e51c632f23d6e46e519cbd576ca8beb8",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "README.md",
+      "sha256": "3e7c21cd4e289994410a1cdacef2337d2930f34ab760ce3f9ebd0351c3349d81",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "5489a7a9b10623cd088695bb8bdbe3f0cb2a2487"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "5489a7a9b10623cd088695bb8bdbe3f0cb2a2487",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Shark.xcodeproj/project.pbxproj",
+      "sha256": "f788e3462ddeb8858300e7ded7d2df4535fb9a45feb51146668c63cbb8c2f657",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "ced4b585579807ea8eafa2e78e146caff39ecae3"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "ced4b585579807ea8eafa2e78e146caff39ecae3",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Shark.xcodeproj/xcshareddata/xcschemes/Shark.xcscheme",
+      "sha256": "78cf62f8b0a3ec411755517fce683c5f95e7c681dae4c2ef4cd97ac972da19a6",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "96b83a4c410503b7dd2d74d66906df6cea4aa213"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "96b83a4c410503b7dd2d74d66906df6cea4aa213",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Shark/Assets.xcassets/AppIcon.appiconset/Contents.json",
+      "sha256": "fd62c72482a200be31beefeacd22582182828322e523947c8d778ac34d4f1c1b",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "64dc11ee7438ff9d41f0fb625e861d6bb881024c"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "64dc11ee7438ff9d41f0fb625e861d6bb881024c",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Shark/Assets.xcassets/AppIcon.appiconset/icon_128x128.png",
+      "sha256": "f74826d080871f7e030a15d71839b761e2e09ed6e21b802392ff8ca86a3a45fb",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "cef92d565af7215c8d36a3fb5e046972076cdcf8"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "cef92d565af7215c8d36a3fb5e046972076cdcf8",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Shark/Assets.xcassets/AppIcon.appiconset/icon_128x128@2x.png",
+      "sha256": "2f500de70eb74325cde8a578d59340787f7fa6da63b706b83eac17e194463915",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "02b6770e10f0104e57f860af2bb57f4be563527b"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "02b6770e10f0104e57f860af2bb57f4be563527b",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Shark/Assets.xcassets/AppIcon.appiconset/icon_16x16.png",
+      "sha256": "bf75bb7d069946afa1f7d354e0810f66a2293a52f420c90db6948329b7a35206",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "cf18dc12958894dd902949fcbe57490880189a8c"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "cf18dc12958894dd902949fcbe57490880189a8c",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Shark/Assets.xcassets/AppIcon.appiconset/icon_16x16@2x.png",
+      "sha256": "67c73822d3959409e2b19acc25162cba7e606faea1e1caa71a6a14d709bf93b4",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "5154c428b70d12c92e2f158504bf1898e52a7a01"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "5154c428b70d12c92e2f158504bf1898e52a7a01",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Shark/Assets.xcassets/AppIcon.appiconset/icon_256x256.png",
+      "sha256": "2f500de70eb74325cde8a578d59340787f7fa6da63b706b83eac17e194463915",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "02b6770e10f0104e57f860af2bb57f4be563527b"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "02b6770e10f0104e57f860af2bb57f4be563527b",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Shark/Assets.xcassets/AppIcon.appiconset/icon_256x256@2x.png",
+      "sha256": "01a841d6ebca0ffd947e6f7bd14fa4fd199f939ecf97e34cb241b8567a5cbdd9",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "024e93197654472469076ab8f365985620726ba7"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "024e93197654472469076ab8f365985620726ba7",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Shark/Assets.xcassets/AppIcon.appiconset/icon_32x32.png",
+      "sha256": "67c73822d3959409e2b19acc25162cba7e606faea1e1caa71a6a14d709bf93b4",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "5154c428b70d12c92e2f158504bf1898e52a7a01"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "5154c428b70d12c92e2f158504bf1898e52a7a01",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Shark/Assets.xcassets/AppIcon.appiconset/icon_32x32@2x.png",
+      "sha256": "b9dd2ab9a867123adf8c6c4395f35eb47c333e463571c0e9bdbf63ecf7944b3c",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "807f6603230a8e69ae59812cefba4c7f3ef9ad3f"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "807f6603230a8e69ae59812cefba4c7f3ef9ad3f",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Shark/Assets.xcassets/AppIcon.appiconset/icon_512x512.png",
+      "sha256": "01a841d6ebca0ffd947e6f7bd14fa4fd199f939ecf97e34cb241b8567a5cbdd9",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "024e93197654472469076ab8f365985620726ba7"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "024e93197654472469076ab8f365985620726ba7",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Shark/Assets.xcassets/AppIcon.appiconset/icon_512x512@2x.png",
+      "sha256": "3340e3fa83a2b93a324e8af73dcb20faca28ddb4241ec9cc5f3a6f180f1ccd8c",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "2144ea7dd9c12bee0ef83d560c7f137b3caa9a8d"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "2144ea7dd9c12bee0ef83d560c7f137b3caa9a8d",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Shark/Assets.xcassets/SharkMark.imageset/Contents.json",
+      "sha256": "d8db700adc58e911718cc91a02cc894de95aa4fbae2f6049a8fec8356c55db26",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "Shark/Assets.xcassets/SharkMark.imageset/shark-mark.png",
+      "sha256": "660d4fa585a98fdaa4ff903fbddcd4d464926edf54d9759e31a9ce65658e9233",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "Shark/Assets.xcassets/SharkMark.imageset/shark-mark@2x.png",
+      "sha256": "6f72bd3763ae0777fb8c23657d5ab117d285a7c2fcd695f444de7350dfceac83",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "Shark/Assets.xcassets/SharkMark.imageset/shark-mark@3x.png",
+      "sha256": "03dc3929b530fd00fa2cf5689e852492c15c83fedb582dba9be2b391d551703f",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "install.js",
+      "sha256": "1ec5edd1503a1de1685492acf03d505ba56dee8a05e10c059e780f77ab121a1b",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "758892693e9a9457283e41b1d67d8f570992e6aa"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "758892693e9a9457283e41b1d67d8f570992e6aa",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "resources/branding/README.md",
+      "sha256": "ff3f51c0e5208ac84f4c32efe6d49e126ef79cff5fcfeab5bd9dd3150f67e745",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "resources/branding/icon-preview.png",
+      "sha256": "e7694ac47174bc52d1eb2d7a46d9992b4b44429fed24c85aab8a5cc281bc919d",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "resources/branding/shark-app-1024.png",
+      "sha256": "3340e3fa83a2b93a324e8af73dcb20faca28ddb4241ec9cc5f3a6f180f1ccd8c",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "resources/branding/shark-mark-1024.png",
+      "sha256": "8f8f17059b6e8e3597d82cde17b18bbc7a35af21d2800c06d815c19dfe25a209",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "resources/branding/shark-mark-16.png",
+      "sha256": "3de7ea9df7875f8489971d63a0512cde2342039a2931907ec4e720c5a9f95330",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "resources/branding/shark-mark-18.png",
+      "sha256": "660d4fa585a98fdaa4ff903fbddcd4d464926edf54d9759e31a9ce65658e9233",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "resources/branding/shark-mark-20.png",
+      "sha256": "b5d138ee89ee6700dcbb27d946dd55a2a8d5ef73d039651166f8639dc93407a8",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "resources/branding/shark-mark-22.png",
+      "sha256": "573eab5f7eeec6f11fd5ee74fc05a9101d9c7c26014c049ba3aa6c99dcec132e",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "resources/branding/shark-mark-24.png",
+      "sha256": "03a493ab99aefec57c62c577b254dd8b486fef064c6ece1b46e8af722fda7ac8",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "resources/branding/shark-mark-32.png",
+      "sha256": "a34be01157736bd5e39875dac8ad1ca8eadc622ca1031ed4025c1aadd8271058",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "resources/branding/shark-mark-36.png",
+      "sha256": "6f72bd3763ae0777fb8c23657d5ab117d285a7c2fcd695f444de7350dfceac83",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "resources/branding/shark-mark-48.png",
+      "sha256": "c160ab5de54285ea57e92845dc124f80153a891cd0e2617fdd2fff4a16a402ea",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "resources/branding/shark-mark-54.png",
+      "sha256": "03dc3929b530fd00fa2cf5689e852492c15c83fedb582dba9be2b391d551703f",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "resources/branding/shark-mark-64.png",
+      "sha256": "d52b0681cabcf489859107536797709d97db8f18b8b4dc9aa10c50677ad032e3",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "scripts/build-tool.ts",
+      "sha256": "19310c00c30ddc9a6d27687fb1bcfa17a80ff7967a26f876e4986d0698f07d15",
+      "git": {
+        "head": {
+          "mode": "100755",
+          "object": "3c2c65419c5306c19e59439ad901a46a1f0837d3"
+        },
+        "index": [
+          {
+            "mode": "100755",
+            "object": "3c2c65419c5306c19e59439ad901a46a1f0837d3",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "scripts/sparkle-appcast.ts",
+      "sha256": "7a8f32349fd5376fa8ad4e4665cc42de3eb39f23cb3df82343b06c1744ee0f4b",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "7fbab142e8df0a6a688ce4bf6349676873d33e37"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "7fbab142e8df0a6a688ce4bf6349676873d33e37",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "tasks/artifacts/rename-shark-redesign-icon/evidence/compiled-assets.json",
+      "sha256": "4ad5d18c61a2201d131bbac15b8ac87145d8c81b79b00e73c4d630e77baa342c",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/rename-shark-redesign-icon/evidence/debug-build.log",
+      "sha256": "16afb743f1c9a70d5379aec6a563d373de6e5c0a62f01c6e20c51b0af1e8a441",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    }
+  ]
+}

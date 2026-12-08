@@ -23,8 +23,8 @@ export async function generateSparkleAppcast(
     throw new Error('A semantic release version is required')
   }
   const archive = resolve(archivePath)
-  if (basename(archive) !== `SharkSpace-${version}.dmg` || !existsSync(archive)) {
-    throw new Error(`Expected an existing SharkSpace-${version}.dmg`)
+  if (basename(archive) !== `Shark-${version}.dmg` || !existsSync(archive)) {
+    throw new Error(`Expected an existing Shark-${version}.dmg`)
   }
 
   const tools = join(resolve(derivedData), 'SourcePackages/artifacts/sparkle/Sparkle/bin')

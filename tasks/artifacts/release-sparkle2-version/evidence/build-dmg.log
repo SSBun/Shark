@@ -1,0 +1,24 @@
+┌  📦  SharkSpace DMG Builder
+[?25l│
+│
+▲  Ad-hoc release: Library Validation exception enabled; no Developer ID or notarization
+◇  Build complete
+[?25h│
+◆  Found: /tmp/shark-sparkle-eddsa-release/Build/Products/Release/SharkSpace.app
+/Users/caishilin/Desktop/personal/Shark/scripts/build-tool.ts:151
+        throw new Error('NO_SIGN=1 requires ad-hoc signing, Hardened Runtime, and the approved Library Validation exception')
+              ^
+
+Error: NO_SIGN=1 requires ad-hoc signing, Hardened Runtime, and the approved Library Validation exception
+    at createDMG (/Users/caishilin/Desktop/personal/Shark/scripts/build-tool.ts:151:15)
+    at Command.<anonymous> (/Users/caishilin/Desktop/personal/Shark/scripts/build-tool.ts:272:27)
+    at Command.listener (/Users/caishilin/Desktop/personal/Shark/node_modules/commander/lib/command.js:569:17)
+    at <anonymous> (/Users/caishilin/Desktop/personal/Shark/node_modules/commander/lib/command.js:1616:14)
+    at Command._chainOrCall (/Users/caishilin/Desktop/personal/Shark/node_modules/commander/lib/command.js:1500:12)
+    at Command._parseCommand (/Users/caishilin/Desktop/personal/Shark/node_modules/commander/lib/command.js:1615:27)
+    at <anonymous> (/Users/caishilin/Desktop/personal/Shark/node_modules/commander/lib/command.js:1379:27)
+    at Command._chainOrCall (/Users/caishilin/Desktop/personal/Shark/node_modules/commander/lib/command.js:1500:12)
+    at Command._dispatchSubcommand (/Users/caishilin/Desktop/personal/Shark/node_modules/commander/lib/command.js:1375:25)
+    at Command._parseCommand (/Users/caishilin/Desktop/personal/Shark/node_modules/commander/lib/command.js:1571:19)
+
+Node.js v22.22.2

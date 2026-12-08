@@ -1,0 +1,25 @@
+SharkSpace-1.15.0.dmg HTTP200 4343724 sha256:22ffd0332aa7a264bb6bb7160463cc10188f5260ce17d9fca1d4f2ad7c858370
+SharkSpace-1.15.0.dmg.sha256 HTTP200 88 sha256:52e5c2ca16c75ba21872e23087bcd7f7263cc07bcfdbbb6ba7109f0116465fe2
+版本1.15.0/build17；feed与公钥匹配；signed entitlements精确等于源加批准例外，无get-task-allow。
+Executable=/Volumes/SharkSpace/SharkSpace.app/Contents/MacOS/SharkSpace
+Identifier=com.csl.cool.Shark
+Format=app bundle with Mach-O thin (arm64)
+CodeDirectory v=20500 size=30899 flags=0x10002(adhoc,runtime) hashes=955+7 location=embedded
+Hash type=sha256 size=32
+CandidateCDHash sha256=4ed67b959d2e3032dba679436a9fa63c903f8a25
+CandidateCDHashFull sha256=4ed67b959d2e3032dba679436a9fa63c903f8a25396d492d78cdd1919a302da6
+Hash choices=sha256
+CMSDigest=4ed67b959d2e3032dba679436a9fa63c903f8a25396d492d78cdd1919a302da6
+CMSDigestType=2
+CDHash=4ed67b959d2e3032dba679436a9fa63c903f8a25
+Signature=adhoc
+Info.plist entries=25
+TeamIdentifier=not set
+Runtime Version=15.2.0
+Sealed Resources version=2 rules=13 files=3
+Internal requirements count=0 size=12
+
+/Volumes/SharkSpace/SharkSpace.app/Contents/MacOS/SharkSpace: Mach-O 64-bit executable arm64
+
+最低macOS=15.2
+hdiutil、nested codesign及相对symlink检查通过；无Developer ID/公证，不声称默认Gatekeeper放行。

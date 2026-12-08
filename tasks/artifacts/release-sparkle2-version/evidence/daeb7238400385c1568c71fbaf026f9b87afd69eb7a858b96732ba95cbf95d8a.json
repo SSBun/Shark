@@ -1,0 +1,373 @@
+{
+  "schema": "task-snapshot/v1",
+  "taskId": "release-sparkle2-version",
+  "files": [
+    {
+      "path": ".github/workflows/build-and-release.yml",
+      "sha256": "ce0db3bb637c90e0b7887057b3d88a34bbd4291ee1339d4b27d73bbad6759ff9",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "05bdada4e51c632f23d6e46e519cbd576ca8beb8"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "05bdada4e51c632f23d6e46e519cbd576ca8beb8",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": ".github/workflows/jekyll.yml",
+      "sha256": "a3ace8f342b5b1c493df6fb6e7e153bf37dc4cf4e26a27ac35dfd57ec6750934",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "4c7345b3e9a91e12bcad95feef9d9400f130e525"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "4c7345b3e9a91e12bcad95feef9d9400f130e525",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "13315f9b206c1a3712d117fde237a870818feddba9cc5951c9979c301128c1b5",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "eac5eda058ea7d345a64f4482bf03dfe66e5aa72"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "eac5eda058ea7d345a64f4482bf03dfe66e5aa72",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "33a80593186cd2622123cb61b9e4fef1e46ab6911b7b1b601dc9ef6fdbf0fe16",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "b13544c6f1c6803027dbe634c40699778c1dda02"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "b13544c6f1c6803027dbe634c40699778c1dda02",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "README.md",
+      "sha256": "3ee9ca664dbc4b03a33e893642fb7c1720bdc8082c7d33372dbb3d2af59c16f7",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "122af5763423b5d1f301f11a22aad074299cb303"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "122af5763423b5d1f301f11a22aad074299cb303",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Shark.xcodeproj/project.pbxproj",
+      "sha256": "0730e9f1d2ced77ad82f2c315ffd4cf3b3185f94101278ef9dbec243d167f1d8",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "b31996910080c949a7f4ec594481d1260b47c5a6"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "b31996910080c949a7f4ec594481d1260b47c5a6",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Shark.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "sha256": "e916d3afece76792c403abeb5126acbf78f820074e7e977f50cc51a571cd62ce",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "Shark/Info.plist",
+      "sha256": "2bce777307c8cc3eae1a1d64667b40ae45eff87c84562639fa88e848f194d9b1",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "Shark/Shark.entitlements",
+      "sha256": "a72a6010d92b62960fda074971a3783f649f2d1862e8ba798a7f58a37fbde37f",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "09c5dd4a838c7f26e11b91bf99704b1b19dbc707"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "09c5dd4a838c7f26e11b91bf99704b1b19dbc707",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Shark/SharkApp.swift",
+      "sha256": "1a84cf70d1c9a5f6ce98d32f23527d98a00dbe23982e867d15c726438b9d0ad6",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "9b259a43832b423be12ea5ea613999ffb77387b8"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "9b259a43832b423be12ea5ea613999ffb77387b8",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Shark/Utilities/UpdateManager.swift",
+      "sha256": "abc57b84ed7310d27e0b9f317fb8635ccdef0986a005c608e066be48f6a4e85e",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "eeae2e4cdcfa4bcd24a1a3bea96fbf5a362283f9"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "eeae2e4cdcfa4bcd24a1a3bea96fbf5a362283f9",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "Shark/Views/SettingsView.swift",
+      "sha256": "7a5a3d1f37e29d6ee05c386d9c04a06811d1f0ca820c6176b9d7156decf00ed2",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "947d689b4c39fcc75ba04e4408aba0bd5b15310e"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "947d689b4c39fcc75ba04e4408aba0bd5b15310e",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "dist/SharkSpace-1.15.0_20261028T084817Z/SharkSpace-1.15.0.dmg",
+      "sha256": "fcf01caef269822096ead3bfe3f142639355474757dc9fb19040295766454d7c",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "dist/sparkle-local-q022mpnw/appcast.xml",
+      "sha256": "fde9f218019f73a6c98455b9d01571f4ff3bcb995326b503f249cd9fda9f68b5",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "docs/appcast.xml",
+      "sha256": "2cdd01f0d9753a163533751bf36996eac8bec245938575a3edec199c4198dc85",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "docs/sparkle-updates.md",
+      "sha256": "8717e2a1270180d93d6cdc28de730856926b42af39ba8edfa20c13017f2049b5",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "install.js",
+      "sha256": "07ed437dbd91f2964adca8d5777138b5e68c7971100f67d992e6bb4358b73e32",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "758892693e9a9457283e41b1d67d8f570992e6aa"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "758892693e9a9457283e41b1d67d8f570992e6aa",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "70d32161c4fedf14a8904579a0d18c39428cd412c0f4f7785a8f511483e62d09",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "2a21a1f44a4541007400a7aa3d22357bf931a47f"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "2a21a1f44a4541007400a7aa3d22357bf931a47f",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "package.json",
+      "sha256": "c62a2c6856ec5168b069c962ce1f76e6b21dff8e82732efeef74e2abcfa49998",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "07d612bf1500c764668df8fa8d9722f0da234a32"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "07d612bf1500c764668df8fa8d9722f0da234a32",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "scripts/build-tool.ts",
+      "sha256": "40ce0bf8c61de4e752b00dc6bcf0652ec338e8f6443d67ddb0f2ea6f1daa3de9",
+      "git": {
+        "head": {
+          "mode": "100755",
+          "object": "ebfba2c99a56f5872c973097194cca773a63c045"
+        },
+        "index": [
+          {
+            "mode": "100755",
+            "object": "ebfba2c99a56f5872c973097194cca773a63c045",
+            "stage": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "scripts/sparkle-appcast.ts",
+      "sha256": "4fd43824d9bd11cd702398f5a15e2c0edd6f97df1b6a9044fedf355360378e35",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/release-sparkle2-version/evidence/artifact-verification.log",
+      "sha256": "bb40bdaae13f541789a4c0ae5705d43495e96a356516a9fe36baad9964c0efa1",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/release-sparkle2-version/evidence/build-dmg.log",
+      "sha256": "8ac36fdf334bb23eb635da1be255af65174b97852ee29847f05aedc2e9b42e9f",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/release-sparkle2-version/evidence/local-eddsa.log",
+      "sha256": "d4cc7b4c438a7ef0c194c5df23b91633f9edf700cc893826ecc09af52acb3c90",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/release-sparkle2-version/evidence/npm-pack.json",
+      "sha256": "95548d45b33dc2dec0939350d2cc6ed5b4ff10ec23f560f5e8e950d384c74ed9",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/release-sparkle2-version/evidence/npm-publish.json",
+      "sha256": "490ce75fef9fcc522146a3970ebf464ebe83083ce07df93816940f63ed062329",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/release-sparkle2-version/evidence/package-dmg.log",
+      "sha256": "6e556d92c23a784862666b429791c6b170e7747750fb16ebd4d950285ce1b7b3",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/artifacts/release-sparkle2-version/evidence/release.diff",
+      "sha256": "de7f030b174ee6633888287d47da5ad188275ba7b400bec7ac72ef5b7b5b865f",
+      "git": {
+        "head": null,
+        "index": []
+      }
+    },
+    {
+      "path": "tasks/context.md",
+      "sha256": "a4b2bced13e50cc3e35c1c40a4881c64f352cb34f0790d99600595aecde84db6",
+      "git": {
+        "head": {
+          "mode": "100644",
+          "object": "f14e805493e4ce84c1098486869b825cc79622e8"
+        },
+        "index": [
+          {
+            "mode": "100644",
+            "object": "f14e805493e4ce84c1098486869b825cc79622e8",
+            "stage": 0
+          }
+        ]
+      }
+    }
+  ]
+}

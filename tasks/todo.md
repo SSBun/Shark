@@ -1,3 +1,32 @@
+# 发布 Sparkle EdDSA 版本
+
+## 假设与边界
+- 用户已确认使用既有EdDSA密钥、无Developer ID/公证、无公司签名身份的发布路线。
+- 用户已单独允许仅对ad-hoc发布构建豁免Library Validation；保留Hardened Runtime其余保护、代码签名完整性与EdDSA验签，不改系统Gatekeeper。
+- 使用既有打包入口，按兼容新功能准备1.15.0/build17；不运行单元测试，不覆盖安装当前应用，发布前另行展示清单。
+
+## 计划与验证
+- 从现有entitlements生成仅用于NO_SIGN=1的临时签名配置，正式身份构建不继承豁免。
+- 打包前核对实际签名、runtime和豁免条件，保留相对symlink与复制后校验；明确安装限制，不指导批量移除quarantine。
+- Release构建、DMG与nested签名、应用加载、EdDSA签名/验签、版本与npm dry-run检查后执行R2独立审查。
+- 远端归档先验证再发布feed和npm；真实A→B安装另行授权，不能由构建替代。
+
+# 为 Shark 集成 Sparkle 2
+
+## 假设与边界
+- 现有 UpdateManager 只查询 GitHub Release 并打开下载网页；Settings 的 About 页已有手动检查入口，可保留界面并替换底层。
+- 项目仅 macOS、最低 15.2、未启用 Sandbox；固定 Sparkle 2.10.1，使用应用级 SPUStandardUpdaterController 和官方签名/生成工具，不自建下载或安装器。
+- 更新源沿用既有 GitHub Pages 站点的 HTTPS appcast；该地址当前404，需要先部署合法空feed再发布更新项。
+- 本机无 Developer ID 分发证书；EdDSA密钥创建、远端发布、覆盖安装需独立确认。私钥不进仓库、参数、日志或artifact；不运行单元测试。
+
+## 计划与验证
+- 添加并锁定SPM依赖，接入应用启动、检查菜单与Settings，移除被替代的GitHub版本比较/下载页逻辑。
+- 配置feed和公钥，增加最小appcast生成/发布准备工具，遵循最终归档验签和资产先于feed的顺序。
+- Debug/Release构建，检查framework嵌入、plist、安全配置、nested签名和归档；执行R2独立只读审查。
+- 生产证书/密钥/公开feed与两个连续版本的真实升级链路缺少授权时明确阻塞，不用构建成功冒充升级已验收。
+- 用户已授权创建应用专用Keychain密钥；公钥已嵌入，私钥未导出。Debug/Release开发签名构建、完整bundle与归档签名、framework相对symlink、官方EdDSA签名/验签、TypeScript严格类型检查均通过。
+- 临时开发App的菜单可用，点击后出现Sparkle标准错误窗口；公开feed尚未部署，不能视为升级成功。新增appcast命令只准备已公开且字节匹配的DMG，暂不发布；真实A→B、生产签名/公证与R2独立审查尚待完成。
+
 # 发布 SharkSpace 1.14.0
 
 ## 假设与边界

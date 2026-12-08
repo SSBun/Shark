@@ -1,0 +1,5 @@
+本地预发布验证，不表示远端URL已可用。
+版本1.15.0/build17，Keychain公钥与Info.plist一致。
+generate_appcast、sign_update --verify通过；归档字节未变化。
+暂存feed：/Users/caishilin/Desktop/personal/Shark/dist/sparkle-local-q022mpnw/appcast.xml
+SHA256=fcf01caef269822096ead3bfe3f142639355474757dc9fb19040295766454d7c

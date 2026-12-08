@@ -54,14 +54,14 @@ jobs:
           NO_SIGN: 1
         run: |
           npx tsx scripts/build-tool.ts create-dmg "$VERSION"
-          DMG_PATH=$(find dist -path "*/SharkSpace-${VERSION}.dmg" -type f | head -n 1)
+          DMG_PATH=$(find dist -path "*/Shark-${VERSION}.dmg" -type f | head -n 1)
           test -n "$DMG_PATH"
           echo "DMG_PATH=$DMG_PATH" >> "$GITHUB_ENV"
       
       - name: Upload DMG artifact
         uses: actions/upload-artifact@v4
         with:
-          name: SharkSpace-${{ env.VERSION }}-dmg
+          name: Shark-${{ env.VERSION }}-dmg
           path: |
             ${{ env.DMG_PATH }}
             ${{ env.DMG_PATH }}.sha256

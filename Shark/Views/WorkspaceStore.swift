@@ -14,23 +14,13 @@ final class WorkspaceStore {
     private static let logger = Logger(subsystem: "com.shark.app", category: "WorkspaceStore")
 
     var workspaces: [Workspace]
-    var selectedWorkspace: Workspace? {
-        didSet {
-            guard oldValue?.id != selectedWorkspace?.id else { return }
-            codexSessionLoadID = UUID()
-            codexSessions = []
-            isLoadingCodexSessions = false
-        }
-    }
+    var selectedWorkspace: Workspace?
     var folders: [Folder] = []
-    var codexSessions: [CodexSession] = []
     var isLoadingFolders = false
     var isRefreshingVenomfiles = false
-    var isLoadingCodexSessions = false
 
     @ObservationIgnored private let workspaceManager: WorkspaceManager
     @ObservationIgnored private let settingsManager: SettingsManager
-    @ObservationIgnored private var codexSessionLoadID = UUID()
 
     init(workspaceManager: WorkspaceManager = .shared, settingsManager: SettingsManager = .shared) {
         self.workspaceManager = workspaceManager
@@ -67,7 +57,7 @@ final class WorkspaceStore {
 
         guard let url = FileDialogHelper.selectFolder(
             title: "Add Project Folder",
-            message: "Choose a folder to track its Codex sessions."
+            message: "Choose a project folder to add to Shark."
         ) else { return }
 
         let project = workspaceManager.addProject(url: url)
@@ -94,7 +84,6 @@ final class WorkspaceStore {
         if selectedWorkspace?.id == workspace.id {
             selectedWorkspace = nil
             folders = []
-            codexSessions = []
         }
 
         if workspace.kind == .workspace && workspace.filePath.hasPrefix(settingsManager.settingsFolderPath) {
@@ -160,14 +149,11 @@ final class WorkspaceStore {
     func loadFoldersForSelectedWorkspace(authManager: AuthorizationManager) async {
         guard let workspace = selectedWorkspace else {
             folders = []
-            codexSessions = []
             return
         }
 
-        // Projects reference a single folder on disk directly — no virtual workspace file.
         if workspace.kind == .project {
             folders = []
-            await loadCodexSessions()
             return
         }
 
@@ -187,8 +173,6 @@ final class WorkspaceStore {
         } catch {
             folders = []
         }
-
-        await loadCodexSessions()
     }
 
     func addFolder(authManager: AuthorizationManager) async {
@@ -202,7 +186,6 @@ final class WorkspaceStore {
 
         let newFolders = await folders(from: selectedURLs)
         folders.append(contentsOf: newFolders)
-        await loadCodexSessions()
     }
 
     func addSelectedFolders(_ selectedFolders: [Folder]) async {
@@ -216,129 +199,10 @@ final class WorkspaceStore {
             newFolders.append(newFolder)
         }
         folders.append(contentsOf: newFolders)
-        await loadCodexSessions()
     }
 
     func handleDroppedFolders(_ droppedFolders: [Folder]) async {
         await addSelectedFolders(droppedFolders)
-    }
-
-    func loadCodexSessions() async {
-        guard let workspace = selectedWorkspace else {
-            codexSessionLoadID = UUID()
-            codexSessions = []
-            isLoadingCodexSessions = false
-            return
-        }
-
-        let loadID = UUID()
-        codexSessionLoadID = loadID
-        isLoadingCodexSessions = true
-        defer {
-            if codexSessionLoadID == loadID {
-                isLoadingCodexSessions = false
-            }
-        }
-
-        let workspacePath = workspace.filePath
-        let folderPaths = folders.map(\.path)
-        let displayNames = codexSessionDisplayNames(for: workspace)
-        let sessions = await Task.detached(priority: .utility) {
-            CodexSessionManager.sessions(matching: workspacePath, folderPaths: folderPaths, displayNames: displayNames)
-        }.value
-        guard selectedWorkspace?.id == workspace.id, codexSessionLoadID == loadID else { return }
-        let visibleSessions = settingsManager.hideSubagentSessions
-            ? sessions.filter { !isSubagentSession($0) }
-            : sessions
-        codexSessions = visibleSessions
-
-        let sessionsWithRuntimeState = await Task.detached(priority: .utility) {
-            let terminalStates = CodexSessionRuntimeDetector.terminalStates()
-            return visibleSessions.map { session in
-                var session = session
-                session.runtimeState = terminalStates[session.id] ?? .inactive
-                return session
-            }
-        }.value
-        guard selectedWorkspace?.id == workspace.id, codexSessionLoadID == loadID else { return }
-        codexSessions = sessionsWithRuntimeState
-    }
-
-    private func isSubagentSession(_ session: CodexSession) -> Bool {
-        guard let source = session.source else { return false }
-        return source.hasPrefix("{") && source.contains("\"subagent\"")
-    }
-
-    func openCodexSession(_ session: CodexSession) {
-        NSWorkspace.shared.open(URL(fileURLWithPath: session.filePath))
-    }
-
-    func showCodexSessionsInFinder(_ sessions: [CodexSession]) {
-        NSWorkspace.shared.activateFileViewerSelecting(sessions.map { URL(fileURLWithPath: $0.filePath) })
-    }
-
-    func copyCodexSessionPaths(_ sessions: [CodexSession]) {
-        NSPasteboard.general.clearContents()
-        NSPasteboard.general.setString(sessions.map(\.filePath).joined(separator: "\n"), forType: .string)
-    }
-
-    func resumeCodexSessionsInTerminal(_ sessions: [CodexSession]) {
-        TerminalOpener.runCommands(sessions.map { session in
-            (executable: "codex", arguments: ["resume", session.id], folder: session.cwd)
-        })
-    }
-
-    func jumpToCodexSessionInITerm(_ session: CodexSession) {
-        TerminalOpener.jumpToITermTab(
-            iTermSessionID: session.runtimeState.iTermSessionID,
-            tty: session.runtimeState.terminalTTY
-        )
-    }
-
-    func copyCodexSessionIDs(_ sessions: [CodexSession]) {
-        NSPasteboard.general.clearContents()
-        NSPasteboard.general.setString(sessions.map(\.id).joined(separator: "\n"), forType: .string)
-    }
-
-    func renameCodexSessionDisplayName(_ session: CodexSession) async {
-        guard let workspace = selectedWorkspace,
-              workspace.kind == .workspace,
-              let newName = promptForCodexSessionDisplayName(currentName: session.title) else {
-            return
-        }
-
-        do {
-            let dirURL = URL(fileURLWithPath: workspace.filePath)
-            var workspaceFile = try VirtualWorkspaceFile.parse(fromDirectory: dirURL)
-            let trimmedName = newName.trimmingCharacters(in: .whitespacesAndNewlines)
-            workspaceFile.setCodexSessionDisplayName(trimmedName.isEmpty ? nil : trimmedName, for: session.id)
-            try workspaceFile.save(toDirectory: dirURL)
-            await loadCodexSessions()
-        } catch {
-            print("Failed to rename Codex session display name: \(error)")
-        }
-    }
-
-    /// Sets the archive state without changing sessions already in that state.
-    func setCodexSessions(_ sessions: [CodexSession], archived: Bool) async {
-        let targets = sessions.filter { $0.isArchived != archived }
-        guard !targets.isEmpty else {
-            return
-        }
-        await runCodexSessionCommand(archived ? "archive" : "unarchive", sessions: targets)
-        await loadCodexSessions()
-    }
-
-    func deleteCodexSessions(_ sessions: [CodexSession]) async {
-        guard confirmDeleteCodexSessions(sessions) else { return }
-        await runCodexSessionCommand("delete", sessions: sessions)
-        await loadCodexSessions()
-    }
-
-    func deleteAllArchivedCodexSessions() async {
-        let archived = codexSessions.filter { $0.isArchived }
-        guard !archived.isEmpty else { return }
-        await deleteCodexSessions(archived)
     }
 
     func saveFoldersToWorkspace(authManager: AuthorizationManager) async {
@@ -420,71 +284,6 @@ final class WorkspaceStore {
         return newFolders
     }
 
-    private func confirmDeleteCodexSessions(_ sessions: [CodexSession]) -> Bool {
-        let alert = NSAlert()
-        alert.alertStyle = .critical
-        alert.messageText = "Delete \(sessions.count) Codex session\(sessions.count == 1 ? "" : "s")?"
-        alert.informativeText = "This permanently deletes the selected Codex session data."
-        alert.addButton(withTitle: "Delete")
-        alert.addButton(withTitle: "Cancel")
-        return alert.runModal() == .alertFirstButtonReturn
-    }
-
-    private func runCodexSessionCommand(_ command: String, sessions: [CodexSession]) async {
-        let ids = sessions.map(\.id)
-        let failures = await Task.detached(priority: .utility) {
-            var failures: [String] = []
-            for id in ids {
-                let process = Process()
-                process.executableURL = URL(fileURLWithPath: "/bin/zsh")
-                process.arguments = ["-lic", "codex \"$@\"", "shark-codex"]
-                    + (command == "delete" ? [command, "--force", id] : [command, id])
-                process.standardInput = FileHandle.nullDevice
-                process.standardOutput = FileHandle.nullDevice
-                let errorPipe = Pipe()
-                process.standardError = errorPipe
-                do {
-                    try process.run()
-                    let errorData = errorPipe.fileHandleForReading.readDataToEndOfFile()
-                    process.waitUntilExit()
-                    if process.terminationStatus != 0 {
-                        let message = String(decoding: errorData, as: UTF8.self)
-                            .trimmingCharacters(in: .whitespacesAndNewlines)
-                        failures.append("\(id): \(message.isEmpty ? "Exit status \(process.terminationStatus)" : message)")
-                    }
-                } catch {
-                    failures.append("\(id): \(error.localizedDescription)")
-                }
-            }
-            return failures
-        }.value
-        if !failures.isEmpty {
-            AlertManager.shared.error(failures.joined(separator: "\n"), title: "Codex \(command) failed")
-        }
-    }
-
-    private func codexSessionDisplayNames(for workspace: Workspace) -> [String: String] {
-        guard workspace.kind == .workspace else { return [:] }
-        let dirURL = URL(fileURLWithPath: workspace.filePath)
-        let workspaceFile = try? VirtualWorkspaceFile.parse(fromDirectory: dirURL)
-        return workspaceFile?.codexSessionDisplayNames ?? [:]
-    }
-
-    private func promptForCodexSessionDisplayName(currentName: String) -> String? {
-        let alert = NSAlert()
-        alert.messageText = "Rename Codex Session"
-        alert.informativeText = "Leave empty to use the Codex title."
-        alert.addButton(withTitle: "Save")
-        alert.addButton(withTitle: "Cancel")
-
-        let textField = NSTextField(frame: NSRect(x: 0, y: 0, width: 320, height: 24))
-        textField.stringValue = currentName
-        alert.accessoryView = textField
-
-        guard alert.runModal() == .alertFirstButtonReturn else { return nil }
-        return textField.stringValue
-    }
-
     private func saveVirtualWorkspace(_ workspace: Workspace) throws {
         Self.logger.debug("saveVirtualWorkspace: workspace.filePath=\(workspace.filePath), folders.count=\(self.folders.count)")
 
@@ -528,7 +327,6 @@ final class WorkspaceStore {
         } else {
             self.selectedWorkspace = nil
             folders = []
-            codexSessions = []
         }
     }
 }

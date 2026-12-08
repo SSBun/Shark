@@ -352,6 +352,13 @@ struct WorkspaceRow: View {
                     HStack(spacing: 4) {
                         Text(workspace.name)
                             .font(.system(size: 14, weight: .medium))
+                        if Folder(name: workspace.name, path: workspace.filePath).isGitRepository {
+                            Image(systemName: "arrow.triangle.branch")
+                                .font(.system(size: 10, weight: .semibold))
+                                .foregroundStyle(.primary)
+                                .help("Git repository")
+                                .accessibilityLabel("Git repository")
+                        }
                         if isPinned {
                             Image(systemName: "pin.fill")
                                 .font(.system(size: 9))
@@ -581,11 +588,6 @@ private struct WorkspaceHealthReport: Identifiable {
                 title: "Unexpected Symlinks",
                 detail: unexpectedSymlinks.isEmpty ? "None" : unexpectedSymlinks.sorted().joined(separator: ", "),
                 status: unexpectedSymlinks.isEmpty ? .ok : .warning
-            ),
-            WorkspaceHealthItem(
-                title: "Codex Hooks",
-                detail: CodexHookInstaller.isInstalled ? "Installed" : "Not installed",
-                status: CodexHookInstaller.isInstalled ? .ok : .warning
             )
         ])
     }
