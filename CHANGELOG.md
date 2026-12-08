@@ -4,6 +4,23 @@
 
 ## [Unreleased]
 
+## [1.16.0] - 2026-12-08
+
+### Added
+- 工作区列表为 Git 仓库显示小型 Git 徽标，支持普通仓库与 Git worktree。
+
+### Changed
+- 应用名称和安装产物统一为 Shark，更新应用图标与单色形状资源。
+- 设置界面改用原生圆角分组，保留工作区、文件夹和终端设置。
+- 保留原 Bundle ID、用户数据位置及 macOS 15.2 最低支持版本。
+
+### Removed
+- 移除 Codex 会话管理界面、入口和专用依赖；不删除磁盘上的 Codex 历史会话。
+
+### Notes
+- 本次包使用 ad-hoc 代码签名与 Sparkle EdDSA 更新签名，没有 Developer ID 分发身份，未经 Apple 公证。首次安装可能被 Gatekeeper 阻止。
+- 本次未运行测试套件；真实 Sparkle 客户端升级未验证。
+
 ## [1.15.0] - 2026-10-28
 
 ### Added

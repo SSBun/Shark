@@ -1,9 +1,7 @@
 name: Build and Release
 
 on:
-  push:
-    tags:
-      - 'v*'
+  # 发布最终归档由维护者验证后上传，避免 tag CI 重建并覆盖同名资产。
   workflow_dispatch:
     inputs:
       version:
